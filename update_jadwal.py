@@ -1,7 +1,7 @@
 """Robot pembaruan jadwal ujian. Dijalankan GitHub Actions sekali sehari.
 Aturan aman: jika sebuah situs gagal dibaca atau hasilnya tidak masuk akal,
 data lama untuk sumber itu dipertahankan."""
-import datetime as dt, io, json, re, urllib.request
+import datetime as dt, io, json, re, signal, urllib.request
 from urllib.parse import urljoin
 
 BULAN_EN = {b: i for i, b in enumerate("January February March April May June July August September October November December".split(), 1)}
@@ -12,7 +12,7 @@ POLA_EN = r"(" + "|".join(BULAN_EN) + r")\s+(\d{1,2}),\s*(20\d\d)"
 
 def unduh(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (jadwal-belajar-jepang; 1x sehari)"})
-    with urllib.request.urlopen(req, timeout=60) as r:
+    with urllib.request.urlopen(req, timeout=20) as r:
         return r.read()
 
 
@@ -136,7 +136,7 @@ def ambil_jlpt(sumber, hari_ini, lama):
             dasar = "https://jlptonline.or.id/"
             beranda = unduh(dasar).decode("utf-8", "replace")
             tautan = {urljoin(dasar, x) for x in re.findall(r'href="([^"]*pendaftaran-ujian-jlpt[^"]*)"', beranda)}
-            for url in tautan:
+            for url in sorted(tautan, reverse=True)[:3]:  # cukup 3 pengumuman
                 try:
                     u, m, tp = baca_jlpt_indonesia(teks(unduh(url).decode("utf-8", "replace")))
                     if u >= hari_ini:
@@ -150,7 +150,12 @@ def ambil_jlpt(sumber, hari_ini, lama):
     return hasil
 
 
+def waktu_habis(*_):
+    raise TimeoutError("situs terlalu lama menjawab")
+
+
 def main():
+    signal.signal(signal.SIGALRM, waktu_habis)  # batas waktu per sumber (Linux)
     with open("jadwal.json", encoding="utf-8") as f:
         data = json.load(f)
     sekarang = dt.datetime.now(dt.timezone(dt.timedelta(hours=7)))
@@ -163,6 +168,7 @@ def main():
     }
     for sumber, fungsi in robot.items():
         try:
+            signal.alarm(60)
             baru = fungsi()
             # jangan ganti data dengan jadwal yang sudah lewat semua
             assert any((a["ujianSampai"] or a["ujian"]) >= hari_ini for a in baru), "semua jadwal sudah lewat"
@@ -171,6 +177,8 @@ def main():
         except Exception as e:
             print(sumber, "GAGAL:", e)
             data["sumber"][sumber]["status"] = "gagal"
+        finally:
+            signal.alarm(0)
     data["dicek"] = sekarang.isoformat(timespec="seconds")
     with open("jadwal.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
