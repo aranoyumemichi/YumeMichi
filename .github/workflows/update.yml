@@ -1,0 +1,42 @@
+name: Perbarui jadwal dan terbitkan website
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 23 * * *"   # setiap hari sekitar 06.17 WIB
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pdfplumber
+      - run: python update_jadwal.py
+      - name: Simpan jadwal terbaru
+        run: |
+          git config user.name "robot-jadwal"
+          git config user.email "robot@users.noreply.github.com"
+          git add jadwal.json
+          git diff --cached --quiet || git commit -m "Perbarui jadwal"
+          git push
+      - name: Siapkan file website
+        run: |
+          mkdir _site
+          cp index.html jadwal.json manifest.webmanifest icon-192.png icon-512.png _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
