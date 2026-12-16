@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ara no Yume Michi · Belajar Bahasa Jepang N5–N1</title>
+<meta name="apple-mobile-web-app-title" content="Yume Michi">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#d6336c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Warna tema terang (bawaan) ===== */
+:root{
+  --bg:#f6f5f2; --kartu:#ffffff; --teks:#1f2430; --redup:#667085; --garis:#e3e1da;
+  --utama:#c0392b; --utama-teks:#ffffff; --benar:#1e7f4f; --benar-bg:#e3f4ea;
+  --salah:#b42318; --salah-bg:#fdecea; --bayang:0 4px 18px rgba(0,0,0,.06);
+}
+/* ===== Warna tema gelap ===== */
+:root[data-tema="gelap"]{
+  --bg:#12141a; --kartu:#1c1f28; --teks:#eceef3; --redup:#9aa3b5; --garis:#2e3342;
+  --utama:#e8695c; --utama-teks:#1b0d0b; --benar:#5fd39a; --benar-bg:#16352a;
+  --salah:#ff8d83; --salah-bg:#3b1d1d; --bayang:0 4px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',system-ui,sans-serif;background:var(--bg);color:var(--teks);line-height:1.7}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,.flip:focus-visible{outline:3px solid var(--utama);outline-offset:2px}
+
+/* ===== Kepala halaman dan navigasi ===== */
+header{background:var(--kartu);border-bottom:1px solid var(--garis);position:sticky;top:0;z-index:10}
+.bar{max-width:920px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:700;font-size:1.1rem}
+.logo span{color:var(--utama)}
+nav{max-width:920px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px 8px}
+nav button{border:0;background:none;padding:6px 12px;border-radius:99px;white-space:nowrap;color:var(--redup)}
+nav button.aktif{background:var(--utama);color:var(--utama-teks);font-weight:700}
+
+main{max-width:920px;margin:auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin-bottom:4px}
+h2{font-size:1.1rem;margin:24px 0 10px}
+.redup{color:var(--redup);font-size:.92rem}
+
+/* ===== Komponen umum ===== */
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:18px;box-shadow:var(--bayang)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:14px}
+.tombol{border:1px solid var(--garis);background:var(--kartu);border-radius:12px;padding:10px 16px;min-height:44px}
+.tombol:hover{border-color:var(--utama)}
+.tombol.utama{background:var(--utama);border-color:var(--utama);color:var(--utama-teks);font-weight:700}
+.tombol.bahaya{color:var(--salah);border-color:var(--salah)}
+.baris{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.pil{border:1px solid var(--garis);background:var(--kartu);border-radius:99px;padding:5px 16px}
+.pil.aktif{border-color:var(--utama);color:var(--utama);font-weight:700}
+select{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:6px 10px;min-height:40px}
+label.cek{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.batang{height:8px;background:var(--garis);border-radius:99px;overflow:hidden;margin:8px 0}
+.batang i{display:block;height:100%;background:var(--utama);border-radius:99px;transition:width .3s}
+
+/* ===== Pilihan level di beranda ===== */
+.level{text-align:left;cursor:pointer;width:100%}
+.level b{font-size:1.8rem;color:var(--utama)}
+.level.aktif{border:2px solid var(--utama)}
+
+/* ===== Flashcard ===== */
+.flip{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  min-height:280px;width:100%;cursor:pointer;margin:12px 0}
+.besar{font-size:clamp(2.6rem,12vw,4.6rem);font-weight:500;line-height:1.3}
+.furi{font-size:1.25rem;color:var(--redup)}
+.arti{font-size:1.4rem;font-weight:700;margin:6px 0}
+.contoh{border-top:1px solid var(--garis);margin-top:12px;padding-top:12px;font-size:1.15rem;width:100%;line-height:2.2}
+rt{font-size:.55em;color:var(--redup)}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ===== Kuis ===== */
+.soal{text-align:center;margin:12px 0}
+.soal .teks{font-size:1.45rem;line-height:2}
+.pilihan{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.pilihan button{font-size:1.15rem;min-height:56px}
+.pilihan button.benar{background:var(--benar-bg);border-color:var(--benar);color:var(--benar);font-weight:700}
+.pilihan button.salah{background:var(--salah-bg);border-color:var(--salah);color:var(--salah)}
+.pilihan button:disabled{cursor:default}
+.penjelasan{margin-top:12px}
+
+/* ===== Statistik ===== */
+.angka{font-size:2rem;font-weight:700;color:var(--utama)}
+.gulung{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--garis);white-space:nowrap}
+
+/* ===== Dialog konfirmasi ===== */
+dialog{margin:auto;border:1px solid var(--garis);border-radius:16px;background:var(--kartu);color:var(--teks);padding:20px;max-width:360px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+
+@media (max-width:520px){
+  .pilihan{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+}
+
+/* =====================================================================
+   EMPAT TEMA BERNUANSA JEPANG (masing-masing ada mode terang dan gelap)
+   ===================================================================== */
+:root[data-gaya="sakura"]{--bg:#fff0f5;--kartu:#fffafc;--garis:#f7cbdb;--utama:#c92a62;--aksen:#f783ac;--pola:radial-gradient(#f9c5d8 2px,transparent 2.5px);--ukuran:34px 34px}
+:root[data-gaya="matsuri"]{--bg:#fff7e0;--kartu:#fffdf6;--garis:#ffd97a;--utama:#c92a2a;--aksen:#1971c2;--pola:repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,193,7,.13) 22px 44px);--ukuran:auto}
+:root[data-gaya="kawaii"]{--bg:#eafaf6;--kartu:#ffffff;--garis:#bfe8dc;--utama:#7048e8;--aksen:#ff922b;--pola:radial-gradient(#ffd8a8 3px,transparent 3.5px);--ukuran:46px 46px}
+:root[data-gaya="ukiyo"]{--bg:#f2ead8;--kartu:#fbf6ea;--garis:#cfc2a3;--utama:#1c4e80;--aksen:#b8402a;--pola:radial-gradient(circle at 50% 100%,transparent 11px,rgba(28,78,128,.12) 12px 14px,transparent 15px);--ukuran:30px 16px}
+:root[data-gaya][data-tema="gelap"]{--teks:#f4eef2;--redup:#b9aebb;--utama-teks:#17121a}
+:root[data-gaya="sakura"][data-tema="gelap"]{--bg:#22141c;--kartu:#32202a;--garis:#573546;--utama:#ff8fb8;--aksen:#f06595;--pola:radial-gradient(#4a2a3a 2px,transparent 2.5px)}
+:root[data-gaya="matsuri"][data-tema="gelap"]{--bg:#161329;--kartu:#231e3d;--garis:#433a6b;--utama:#ffc936;--aksen:#ff6b6b;--pola:repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,201,54,.05) 22px 44px)}
+:root[data-gaya="kawaii"][data-tema="gelap"]{--bg:#10211f;--kartu:#1b3230;--garis:#2f524d;--utama:#b197fc;--aksen:#ffa94d;--pola:radial-gradient(#28433f 3px,transparent 3.5px)}
+:root[data-gaya="ukiyo"][data-tema="gelap"]{--bg:#0e1a2b;--kartu:#172942;--garis:#2e476b;--utama:#8ec5ff;--aksen:#ff8a70;--pola:radial-gradient(circle at 50% 100%,transparent 11px,rgba(142,197,255,.1) 12px 14px,transparent 15px)}
+body{background-color:var(--bg);background-image:var(--pola);background-size:var(--ukuran)}
+header{border-bottom:3px solid var(--aksen)}
+.atur{display:flex;gap:6px}
+.kartu{border-width:2px;border-radius:22px}
+.tombol{transition:transform .15s}.tombol:hover{transform:translateY(-2px)}
+.batang i{background:linear-gradient(90deg,var(--utama),var(--aksen))}
+h1,h2{color:var(--utama)}
+
+/* Spanduk bergambar di beranda */
+.spanduk{display:block;width:100%;height:auto;border-radius:22px;margin-bottom:14px;border:2px solid var(--garis)}
+.ayun{transform-origin:top center;transform-box:fill-box;animation:ayun 3s ease-in-out infinite}
+.loncat{animation:loncat 2s ease-in-out infinite}
+@keyframes ayun{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes loncat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* Hiasan yang berjatuhan */
+#hiasan{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#hiasan span{position:absolute;top:-40px;opacity:.55;animation:jatuh linear infinite}
+@keyframes jatuh{to{transform:translate(60px,110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#hiasan{display:none}.ayun,.loncat{animation:none}}
+
+/* Jadwal ujian */
+.acara{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sisa{text-align:center;min-width:92px}.sisa b{display:block;font-size:1.9rem;color:var(--aksen);line-height:1.2}
+.label{display:inline-block;border:1px solid var(--aksen);border-radius:99px;padding:0 10px;font-size:.8rem;margin-right:4px}
+.acara a,.sumber a{color:var(--utama)}
+.suara{border:1px solid var(--garis);background:var(--kartu);border-radius:99px;padding:2px 12px;font-size:1rem}
+.logo,.atur .tombol{white-space:nowrap}
+@media (max-width:520px){.logo{font-size:.95rem}.atur select,.atur .tombol{font-size:.85rem;padding:6px 8px}}
+.logo{display:flex;align-items:center;gap:8px}
+body:not([data-halaman="beranda"]) #hiasan{display:none}
+.logo{line-height:1.25}.logo .jp{display:block;font-size:.75rem;font-weight:500}
+@media (max-width:520px){.logo{font-size:.85rem}.logo svg{width:30px;height:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo"><svg width="34" height="34" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="200 20 280 280"><clipPath id="k"><rect x="200" y="20" width="280" height="280" rx="60"/></clipPath><g clip-path="url(#k)"><rect x="200" y="20" width="280" height="280" fill="#ffdeeb"/><circle cx="340" cy="150" r="78" fill="#ffc94d"/><path d="M200 225Q270 185 340 215Q420 180 480 220V300H200Z" fill="#8fd3b6"/><path d="M334 213C350 228 312 240 320 258C330 278 270 285 262 300H418C420 278 362 272 358 255C354 238 370 228 346 213Z" fill="#fff4d6"/><g fill="#d6336c"><path d="M243 104Q340 128 437 104L433 126Q340 146 247 126Z"/><rect x="262" y="155" width="156" height="14"/><rect x="330" y="136" width="20" height="21"/><path d="M277 132H297L292 268H270Z"/><path d="M383 132H403L410 268H388Z"/></g><g fill="#f783ac"><circle cx="232" cy="62" r="9"/><circle cx="450" cy="76" r="7"/><circle cx="432" cy="50" r="5"/></g></g></svg><div>Ara no Yume Michi<span class="jp">アラの夢道</span></div></div>
+    <div class="atur"><select id="pilihGaya" aria-label="Pilih tema">
+      <option value="sakura">🌸 Sakura</option><option value="matsuri">🏮 Matsuri</option>
+      <option value="kawaii">🐕 Kawaii</option><option value="ukiyo">🗻 Ukiyo-e</option></select>
+    <button class="tombol" id="tombolTema" type="button"></button></div>
+  </div>
+  <nav id="navigasi" aria-label="Menu utama"></nav>
+</header>
+<div id="hiasan" aria-hidden="true"></div>
+<main id="isi"></main>
+
+<dialog id="dialogReset">
+  <h2 style="margin-top:0">Hapus semua progres?</h2>
+  <p>Kartu yang dikuasai, akurasi kuis, dan streak akan dihapus. Tindakan ini tidak bisa dibatalkan.</p>
+  <div class="baris" style="justify-content:flex-end">
+    <button class="tombol" id="batalReset" type="button">Batal</button>
+    <button class="tombol bahaya" id="yaReset" type="button">Ya, hapus</button>
+  </div>
+</dialog>
+
+<script>
+/* =====================================================================
+   DATA MATERI
+   Cara menambah data: cukup tambahkan satu baris pada level yang sesuai.
+   Furigana di kalimat ditulis dengan format {漢字|かんじ}.
+
+   kosakata : [kanji, furigana, arti, contoh kalimat, arti kalimat]
+   kanji    : [kanji, bacaan, arti]
+   tata     : [soal, jawaban benar, [3 pengecoh], penjelasan, arti kalimat]
+   ===================================================================== */
+const DATA = {
+  N5: {
+    kosakata: [
+      ["私","わたし","saya","{私|わたし}はインドネシア{人|じん}です。","Saya orang Indonesia."],
+      ["学生","がくせい","pelajar, mahasiswa","{弟|おとうと}は{学生|がくせい}です。","Adik laki-laki saya seorang pelajar."],
+      ["先生","せんせい","guru","{先生|せんせい}は{親切|しんせつ}です。","Gurunya baik hati."],
+      ["学校","がっこう","sekolah","{学校|がっこう}へ{行|い}きます。","Saya pergi ke sekolah."],
+      ["本","ほん","buku","これは{日本語|にほんご}の{本|ほん}です。","Ini buku bahasa Jepang."],
+      ["水","みず","air","{冷|つめ}たい{水|みず}をください。","Tolong beri saya air dingin."],
+      ["食べる","たべる","makan","{朝|あさ}ご{飯|はん}を{食|た}べます。","Saya makan sarapan."],
+      ["飲む","のむ","minum","お{茶|ちゃ}を{飲|の}みます。","Saya minum teh."],
+      ["行く","いく","pergi","{来週|らいしゅう}、{京都|きょうと}へ{行|い}きます。","Minggu depan saya pergi ke Kyoto."],
+      ["見る","みる","melihat, menonton","{夜|よる}、テレビを{見|み}ます。","Malam hari saya menonton TV."],
+      ["友達","ともだち","teman","{友達|ともだち}と{映画|えいが}を{見|み}ました。","Saya menonton film bersama teman."],
+      ["毎日","まいにち","setiap hari","{毎日|まいにち}{日本語|にほんご}を{勉強|べんきょう}します。","Setiap hari saya belajar bahasa Jepang."],
+      ["今日","きょう","hari ini","{今日|きょう}は{暑|あつ}いです。","Hari ini panas."],
+      ["朝","あさ","pagi","{朝|あさ}{六時|ろくじ}に{起|お}きます。","Saya bangun jam enam pagi."],
+      ["家","いえ","rumah","{私|わたし}の{家|いえ}は{駅|えき}の{近|ちか}くです。","Rumah saya dekat stasiun."],
+      ["車","くるま","mobil","{父|ちち}の{車|くるま}は{白|しろ}いです。","Mobil ayah saya berwarna putih."],
+      ["大きい","おおきい","besar","あの{犬|いぬ}は{大|おお}きいです。","Anjing itu besar."],
+      ["新しい","あたらしい","baru","{新|あたら}しい{靴|くつ}を{買|か}いました。","Saya membeli sepatu baru."],
+      ["高い","たかい","tinggi, mahal","この{時計|とけい}は{高|たか}いです。","Jam tangan ini mahal."],
+      ["天気","てんき","cuaca","{今日|きょう}はいい{天気|てんき}ですね。","Cuaca hari ini bagus, ya."],
+      ["母","はは","ibu (sendiri)","{母|はは}は{料理|りょうり}が{上手|じょうず}です。","Ibu saya pandai memasak."],
+      ["父","ちち","ayah (sendiri)","{父|ちち}は{会社員|かいしゃいん}です。","Ayah saya karyawan kantor."],
+      ["駅","えき","stasiun","{駅|えき}はどこですか。","Stasiunnya di mana?"],
+      ["電車","でんしゃ","kereta listrik","{電車|でんしゃ}で{行|い}きます。","Saya pergi naik kereta."],
+      ["時間","じかん","waktu","{今|いま}、{時間|じかん}がありますか。","Sekarang ada waktu?"],
+      ["今","いま","sekarang","{今|いま}、{何時|なんじ}ですか。","Sekarang jam berapa?"],
+      ["明日","あした","besok","{明日|あした}は{休|やす}みです。","Besok libur."],
+      ["昨日","きのう","kemarin","{昨日|きのう}は{雨|あめ}でした。","Kemarin hujan."],
+      ["買う","かう","membeli","パンを{買|か}います。","Saya membeli roti."],
+      ["書く","かく","menulis","{手紙|てがみ}を{書|か}きます。","Saya menulis surat."],
+      ["読む","よむ","membaca","{新聞|しんぶん}を{読|よ}みます。","Saya membaca koran."],
+      ["聞く","きく","mendengar, bertanya","{音楽|おんがく}を{聞|き}きます。","Saya mendengarkan musik."],
+      ["話す","はなす","berbicara","{日本語|にほんご}で{話|はな}します。","Saya berbicara dalam bahasa Jepang."],
+      ["寝る","ねる","tidur","{十一時|じゅういちじ}に{寝|ね}ます。","Saya tidur jam sebelas."],
+      ["小さい","ちいさい","kecil","この{部屋|へや}は{小|ちい}さいです。","Kamar ini kecil."],
+      ["安い","やすい","murah","この{店|みせ}は{安|やす}いです。","Toko ini murah."],
+      ["暑い","あつい","panas (cuaca)","{夏|なつ}は{暑|あつ}いです。","Musim panas itu panas."],
+      ["元気","げんき","sehat, bersemangat","お{元気|げんき}ですか。","Apa kabar?"],
+      ["好き","すき","suka","{猫|ねこ}が{好|す}きです。","Saya suka kucing."],
+      ["店","みせ","toko","あの{店|みせ}は{有名|ゆうめい}です。","Toko itu terkenal."]
+    ],
+    kanji: [
+      ["一","いち","satu"],["二","に","dua"],["三","さん","tiga"],["十","じゅう","sepuluh"],["百","ひゃく","seratus"],
+      ["日","ひ","hari, matahari"],["月","つき","bulan"],["火","ひ","api"],["水","みず","air"],["木","き","pohon"],
+      ["金","かね","uang"],["土","つち","tanah"],["山","やま","gunung"],["川","かわ","sungai"],["人","ひと","orang"],
+      ["口","くち","mulut"],["目","め","mata"],["手","て","tangan"],["雨","あめ","hujan"],["車","くるま","mobil"],
+      ["四","よん","empat"],
+      ["五","ご","lima"],
+      ["六","ろく","enam"],
+      ["七","なな","tujuh"],
+      ["八","はち","delapan"],
+      ["九","きゅう","sembilan"],
+      ["千","せん","seribu"],
+      ["円","えん","yen"]
+    ],
+    tata: [
+      ["{私|わたし}（　）{学生|がくせい}です。","は",["を","に","で"],"Partikel は (dibaca wa) menandai topik kalimat.","Saya seorang pelajar."],
+      ["パン（　）{食|た}べます。","を",["が","へ","で"],"Partikel を menandai objek dari kata kerja.","Saya makan roti."],
+      ["{七時|しちじ}（　）{起|お}きます。","に",["を","で","の"],"Partikel に menandai titik waktu tertentu.","Saya bangun jam tujuh."],
+      ["{図書館|としょかん}（　）{勉強|べんきょう}します。","で",["に","が","の"],"Partikel で menandai tempat berlangsungnya kegiatan.","Saya belajar di perpustakaan."],
+      ["これは{私|わたし}（　）かばんです。","の",["を","に","で"],"Partikel の menyatakan kepemilikan.","Ini tas saya."],
+      ["{昨日|きのう}、{映画|えいが}を（　）。","{見|み}ました",["{見|み}ます","{見|み}ましょう","{見|み}ません"],"{昨日|きのう} (kemarin) membutuhkan bentuk lampau ～ました.","Kemarin saya menonton film."],
+      ["{冷|つめ}たい{水|みず}を（　）ください。","{飲|の}んで",["{飲|の}む","{飲|の}みます","{飲|の}んだ"],"Permintaan sopan: kata kerja bentuk て + ください.","Silakan minum air dinginnya."],
+      ["この{部屋|へや}は（　）きれいです。","{広|ひろ}くて",["{広|ひろ}いで","{広|ひろ}いと","{広|ひろ}いの"],"Kata sifat-い disambung dengan mengubah い menjadi くて.","Kamar ini luas dan bersih."],
+      ["{机|つくえ}の{上|うえ}に{本|ほん}が（　）。","あります",["います","します","いきます"],"あります untuk benda mati, います untuk makhluk hidup.","Ada buku di atas meja."],
+      ["{公園|こうえん}に{子供|こども}が（　）。","います",["あります","おきます","します"],"います dipakai untuk makhluk hidup.","Ada anak di taman."],
+      ["{日本|にほん}へ{行|い}き（　）です。","たい",["ほしい","ます","ましょう"],"Bentuk ます (tanpa ます) + たい: ingin melakukan.","Saya ingin pergi ke Jepang."],
+      ["いっしょに{帰|かえ}り（　）。","ましょう",["でした","ません","ました"],"～ましょう: ajakan 'ayo'.","Ayo pulang bersama."]
+    ]
+  },
+  N4: {
+    kosakata: [
+      ["経験","けいけん","pengalaman","{海外|かいがい}で{働|はたら}いた{経験|けいけん}があります。","Saya punya pengalaman bekerja di luar negeri."],
+      ["予約","よやく","reservasi","レストランを{予約|よやく}しておきました。","Saya sudah memesan tempat di restoran."],
+      ["準備","じゅんび","persiapan","{旅行|りょこう}の{準備|じゅんび}をしています。","Saya sedang menyiapkan perjalanan."],
+      ["説明","せつめい","penjelasan","{先生|せんせい}が{文法|ぶんぽう}を{説明|せつめい}してくれました。","Guru menjelaskan tata bahasanya kepada saya."],
+      ["約束","やくそく","janji","{友達|ともだち}と{会|あ}う{約束|やくそく}があります。","Saya punya janji bertemu teman."],
+      ["予定","よてい","rencana, jadwal","{週末|しゅうまつ}の{予定|よてい}はまだ{決|き}まっていません。","Rencana akhir pekan belum ditentukan."],
+      ["故障","こしょう","kerusakan","エレベーターが{故障|こしょう}しています。","Liftnya rusak."],
+      ["安全","あんぜん","aman, keselamatan","この{町|まち}は{安全|あんぜん}です。","Kota ini aman."],
+      ["便利","べんり","praktis, nyaman","このアプリはとても{便利|べんり}です。","Aplikasi ini sangat praktis."],
+      ["特別","とくべつ","istimewa, khusus","{今日|きょう}は{特別|とくべつ}な{日|ひ}です。","Hari ini hari yang istimewa."],
+      ["必要","ひつよう","perlu","パスポートが{必要|ひつよう}です。","Diperlukan paspor."],
+      ["集める","あつめる","mengumpulkan","{兄|あに}は{切手|きって}を{集|あつ}めています。","Kakak laki-laki saya mengumpulkan perangko."],
+      ["比べる","くらべる","membandingkan","{二|ふた}つの{値段|ねだん}を{比|くら}べました。","Saya membandingkan dua harga."],
+      ["調べる","しらべる","mencari tahu, memeriksa","{辞書|じしょ}で{言葉|ことば}を{調|しら}べます。","Saya mencari kata di kamus."],
+      ["続ける","つづける","melanjutkan","これからも{日本語|にほんご}の{勉強|べんきょう}を{続|つづ}けます。","Saya akan terus belajar bahasa Jepang."],
+      ["手伝う","てつだう","membantu","{母|はは}の{料理|りょうり}を{手伝|てつだ}いました。","Saya membantu ibu memasak."],
+      ["間に合う","まにあう","sempat, tidak terlambat","{急|いそ}げば、{電車|でんしゃ}に{間|ま}に{合|あ}います。","Kalau bergegas, masih sempat naik kereta."],
+      ["引っ越す","ひっこす","pindah rumah","{来月|らいげつ}、{大阪|おおさか}へ{引|ひ}っ{越|こ}します。","Bulan depan saya pindah ke Osaka."],
+      ["残念","ざんねん","sayang sekali","{試合|しあい}に{負|ま}けて{残念|ざんねん}でした。","Sayang sekali kalah dalam pertandingan."],
+      ["丁寧","ていねい","sopan, teliti","{店員|てんいん}は{丁寧|ていねい}に{話|はな}します。","Pegawai toko berbicara dengan sopan."],
+      ["意見","いけん","pendapat","あなたの{意見|いけん}を{聞|き}かせてください。","Tolong sampaikan pendapat Anda."],
+      ["会議","かいぎ","rapat","{午後|ごご}から{会議|かいぎ}があります。","Ada rapat mulai siang."],
+      ["習慣","しゅうかん","kebiasaan","{早起|はやお}きは{良|よ}い{習慣|しゅうかん}です。","Bangun pagi kebiasaan baik."],
+      ["趣味","しゅみ","hobi","{趣味|しゅみ}は{写真|しゃしん}です。","Hobi saya fotografi."],
+      ["最近","さいきん","akhir-akhir ini","{最近|さいきん}、{忙|いそが}しいです。","Akhir-akhir ini saya sibuk."],
+      ["将来","しょうらい","masa depan","{将来|しょうらい}、{日本|にほん}で{働|はたら}きたいです。","Kelak saya ingin bekerja di Jepang."],
+      ["連絡","れんらく","kontak, kabar","{後|あと}で{連絡|れんらく}します。","Nanti saya hubungi."],
+      ["遅れる","おくれる","terlambat","{電車|でんしゃ}が{遅|おく}れました。","Keretanya terlambat."],
+      ["決める","きめる","memutuskan","{旅行|りょこう}の{日|ひ}を{決|き}めました。","Saya sudah menentukan hari perjalanan."],
+      ["変える","かえる","mengubah","{予定|よてい}を{変|か}えます。","Saya mengubah jadwal."],
+      ["運ぶ","はこぶ","mengangkut","{荷物|にもつ}を{運|はこ}びます。","Saya mengangkut barang."],
+      ["送る","おくる","mengirim","メールを{送|おく}ります。","Saya mengirim email."],
+      ["届く","とどく","sampai (kiriman)","{荷物|にもつ}が{届|とど}きました。","Kirimannya sudah sampai."],
+      ["港","みなと","pelabuhan","{船|ふね}が{港|みなと}に{着|つ}きました。","Kapal sudah tiba di pelabuhan."],
+      ["船","ふね","kapal","{船|ふね}で{島|しま}へ{行|い}きます。","Saya pergi ke pulau naik kapal."],
+      ["輸出","ゆしゅつ","ekspor","{日本|にほん}は{車|くるま}を{輸出|ゆしゅつ}しています。","Jepang mengekspor mobil."],
+      ["簡単","かんたん","mudah","この{料理|りょうり}は{簡単|かんたん}です。","Masakan ini mudah."],
+      ["複雑","ふくざつ","rumit","この{問題|もんだい}は{複雑|ふくざつ}です。","Masalah ini rumit."],
+      ["珍しい","めずらしい","jarang, langka","{珍|めずら}しい{鳥|とり}を{見|み}ました。","Saya melihat burung langka."],
+      ["熱心","ねっしん","tekun, antusias","{彼女|かのじょ}は{熱心|ねっしん}に{勉強|べんきょう}しています。","Dia belajar dengan tekun."]
+    ],
+    kanji: [
+      ["朝","あさ","pagi"],["夜","よる","malam"],["春","はる","musim semi"],["夏","なつ","musim panas"],
+      ["秋","あき","musim gugur"],["冬","ふゆ","musim dingin"],["海","うみ","laut"],["空","そら","langit"],
+      ["鳥","とり","burung"],["肉","にく","daging"],["料理","りょうり","masakan"],["旅行","りょこう","perjalanan wisata"],
+      ["病院","びょういん","rumah sakit"],["図書館","としょかん","perpustakaan"],["仕事","しごと","pekerjaan"],["世界","せかい","dunia"],
+      ["兄","あに","kakak laki-laki"],
+      ["姉","あね","kakak perempuan"],
+      ["弟","おとうと","adik laki-laki"],
+      ["妹","いもうと","adik perempuan"],
+      ["会社","かいしゃ","perusahaan"],
+      ["地図","ちず","peta"],
+      ["映画","えいが","film"],
+      ["音楽","おんがく","musik"]
+    ],
+    tata: [
+      ["{日本|にほん}へ{行|い}った（　）があります。","こと",["もの","の","ため"],"～たことがある menyatakan pengalaman pernah melakukan sesuatu.","Saya pernah pergi ke Jepang."],
+      ["{雨|あめ}が（　）、{試合|しあい}は{中止|ちゅうし}です。","{降|ふ}ったら",["{降|ふ}っても","{降|ふ}るのに","{降|ふ}りながら"],"～たら berarti 'kalau/jika'.","Kalau hujan, pertandingan dibatalkan."],
+      ["{漢字|かんじ}が（　）ようになりました。","{読|よ}める",["{読|よ}み","{読|よ}んで","{読|よ}もう"],"Bentuk potensial + ようになる menyatakan perubahan kemampuan.","Saya jadi bisa membaca kanji."],
+      ["この{薬|くすり}は{食事|しょくじ}の{後|あと}で{飲|の}まなければ（　）。","なりません",["ありません","できません","しません"],"～なければならない berarti 'harus'.","Obat ini harus diminum setelah makan."],
+      ["{音楽|おんがく}を{聞|き}き（　）、{勉強|べんきょう}します。","ながら",["ために","ように","そうに"],"Bentuk ます (tanpa ます) + ながら: melakukan dua hal sekaligus.","Saya belajar sambil mendengarkan musik."],
+      ["{空|そら}が{暗|くら}いですね。{雨|あめ}が（　）そうです。","{降|ふ}り",["{降|ふ}ろう","{降|ふ}って","{降|ふ}れ"],"Bentuk ます (tanpa ます) + そうだ: kelihatannya akan terjadi.","Langit gelap. Kelihatannya akan hujan."],
+      ["{先生|せんせい}に{作文|さくぶん}を（　）いただきました。","{直|なお}して",["{直|なお}し","{直|なお}す","{直|なお}した"],"～ていただく: menerima bantuan dari orang yang dihormati (sopan).","Guru berkenan mengoreksi karangan saya."],
+      ["{窓|まど}が{開|あ}けて（　）。","あります",["います","おきます","みます"],"Kata kerja transitif + てある: keadaan hasil tindakan yang disengaja.","Jendelanya sudah dibuka."],
+      ["{雨|あめ}が{降|ふ}って（　）、{出|で}かけます。","も",["は","ので","のに"],"～ても: walaupun.","Walaupun hujan, saya akan pergi."],
+      ["この{漢字|かんじ}の{読|よ}み{方|かた}を{教|おし}えて（　）ませんか。","くれ",["あげ","やり","しまい"],"～てくれませんか: minta tolong.","Maukah Anda mengajari cara baca kanji ini?"],
+      ["{財布|さいふ}を{忘|わす}れて（　）。","しまいました",["おきました","ありました","みました"],"～てしまう: penyesalan atau sesuatu yang terlanjur.","Saya terlanjur lupa membawa dompet."],
+      ["{会議|かいぎ}の{前|まえ}に{資料|しりょう}を{読|よ}んで（　）ください。","おいて",["あって","いて","しまって"],"～ておく: melakukan sebagai persiapan.","Tolong baca dulu materinya sebelum rapat."]
+    ]
+  },
+  N3: {
+    kosakata: [
+      ["影響","えいきょう","pengaruh","{台風|たいふう}の{影響|えいきょう}で{電車|でんしゃ}が{遅|おく}れています。","Kereta terlambat akibat pengaruh topan."],
+      ["状況","じょうきょう","situasi","{現在|げんざい}の{状況|じょうきょう}を{教|おし}えてください。","Tolong beri tahu situasi saat ini."],
+      ["解決","かいけつ","penyelesaian","{話|はな}し{合|あ}いで{問題|もんだい}が{解決|かいけつ}しました。","Masalahnya selesai lewat diskusi."],
+      ["増加","ぞうか","peningkatan","{外国人|がいこくじん}{観光客|かんこうきゃく}が{増加|ぞうか}しています。","Wisatawan asing meningkat."],
+      ["減少","げんしょう","penurunan","この{町|まち}の{人口|じんこう}は{減少|げんしょう}しています。","Penduduk kota ini berkurang."],
+      ["期待","きたい","harapan","みんなが{彼|かれ}の{活躍|かつやく}を{期待|きたい}しています。","Semua orang menantikan kiprahnya."],
+      ["確認","かくにん","konfirmasi, pengecekan","{出発|しゅっぱつ}の{時間|じかん}を{確認|かくにん}してください。","Silakan cek waktu keberangkatan."],
+      ["相談","そうだん","konsultasi","{進路|しんろ}について{先生|せんせい}に{相談|そうだん}しました。","Saya berkonsultasi dengan guru soal masa depan."],
+      ["諦める","あきらめる","menyerah","{最後|さいご}まで{夢|ゆめ}を{諦|あきら}めないでください。","Jangan menyerah pada impian sampai akhir."],
+      ["貴重","きちょう","berharga","{貴重|きちょう}な{経験|けいけん}をさせていただきました。","Saya mendapat pengalaman yang berharga."],
+      ["条件","じょうけん","syarat","{条件|じょうけん}に{合|あ}う{仕事|しごと}を{探|さが}す。","Mencari pekerjaan yang sesuai syarat."],
+      ["調整","ちょうせい","penyesuaian","{日程|にってい}を{調整|ちょうせい}しています。","Sedang menyesuaikan jadwal."],
+      ["依頼","いらい","permintaan","{仕事|しごと}の{依頼|いらい}を{受|う}けた。","Menerima permintaan pekerjaan."],
+      ["対応","たいおう","penanganan","すぐに{対応|たいおう}します。","Segera kami tangani."],
+      ["締め切り","しめきり","batas waktu","{締|し}め{切|き}りは{金曜日|きんようび}です。","Batas waktunya hari Jumat."],
+      ["延期","えんき","penundaan","{雨|あめ}で{試合|しあい}が{延期|えんき}になった。","Pertandingan ditunda karena hujan."],
+      ["変更","へんこう","perubahan","{予定|よてい}が{変更|へんこう}になりました。","Jadwalnya berubah."],
+      ["提出","ていしゅつ","penyerahan","レポートを{提出|ていしゅつ}した。","Sudah menyerahkan laporan."],
+      ["担当","たんとう","penanggung jawab","{私|わたし}が{担当|たんとう}します。","Saya yang menangani."],
+      ["発表","はっぴょう","pengumuman, presentasi","{結果|けっか}が{発表|はっぴょう}された。","Hasilnya sudah diumumkan."],
+      ["努力","どりょく","usaha","{努力|どりょく}は{大切|たいせつ}だ。","Usaha itu penting."],
+      ["我慢","がまん","menahan diri","{痛|いた}みを{我慢|がまん}する。","Menahan sakit."],
+      ["驚く","おどろく","terkejut","ニュースを{聞|き}いて{驚|おどろ}いた。","Terkejut mendengar beritanya."],
+      ["慣れる","なれる","terbiasa","{日本|にほん}の{生活|せいかつ}に{慣|な}れた。","Sudah terbiasa dengan hidup di Jepang."],
+      ["断る","ことわる","menolak","{誘|さそ}いを{断|ことわ}った。","Menolak ajakan."]
+    ],
+    kanji: [
+      ["政府","せいふ","pemerintah"],["経済","けいざい","ekonomi"],["社会","しゃかい","masyarakat"],["環境","かんきょう","lingkungan"],
+      ["原因","げんいん","penyebab"],["結果","けっか","hasil"],["関係","かんけい","hubungan"],["必要","ひつよう","perlu"],
+      ["失敗","しっぱい","kegagalan"],["成功","せいこう","keberhasilan"],["選ぶ","えらぶ","memilih"],["迎える","むかえる","menyambut, menjemput"],
+      ["予定","よてい","rencana"],
+      ["変化","へんか","perubahan"],
+      ["意味","いみ","arti"],
+      ["調査","ちょうさ","survei"],
+      ["交通","こうつう","lalu lintas"],
+      ["制度","せいど","sistem"],
+      ["続ける","つづける","melanjutkan"],
+      ["伝える","つたえる","menyampaikan"]
+    ],
+    tata: [
+      ["{彼|かれ}は{日本|にほん}に{十年|じゅうねん}{住|す}んでいたから、{日本語|にほんご}が{上手|じょうず}な（　）だ。","はず",["べき","ついで","たび"],"～はずだ: kesimpulan yang diyakini berdasarkan alasan.","Dia tinggal 10 tahun di Jepang, jadi pasti pandai berbahasa Jepang."],
+      ["{毎日|まいにち}{練習|れんしゅう}した（　）、{上手|じょうず}に{話|はな}せるようになった。","おかげで",["せいで","くせに","わりに"],"～おかげで: berkat (hasil yang baik).","Berkat latihan setiap hari, saya jadi lancar berbicara."],
+      ["{健康|けんこう}のために、{毎朝|まいあさ}{走|はし}る（　）にしている。","こと",["もの","ところ","わけ"],"～ことにしている: kebiasaan yang diputuskan sendiri.","Demi kesehatan, saya membiasakan lari tiap pagi."],
+      ["{出|で}かけよう（　）したとき、{電話|でんわ}が{鳴|な}った。","と",["に","を","で"],"～（よ）うとする: tepat hendak melakukan sesuatu.","Saat hendak pergi, telepon berdering."],
+      ["この{本|ほん}は{読|よ}め（　）{読|よ}むほど{面白|おもしろ}い。","ば",["たら","なら","ても"],"～ば～ほど: semakin ... semakin ...","Buku ini semakin dibaca semakin menarik."],
+      ["{彼|かれ}は{子供|こども}の（　）、{大人|おとな}のような{口|くち}をきく。","くせに",["おかげで","ために","たびに"],"～くせに: 'padahal', bernada mencela.","Padahal masih anak-anak, bicaranya seperti orang dewasa."],
+      ["{彼|かれ}はまるで{日本人|にほんじん}の（　）{話|はな}す。","ように",["ために","ことに","ほどに"],"まるで～のように: seolah-olah seperti.","Dia berbicara seperti orang Jepang."],
+      ["{忙|いそが}しい（　）に、{手伝|てつだ}ってくれた。","の",["こと","もの","ほう"],"～のに: padahal, walaupun.","Padahal sibuk, dia mau membantu."],
+      ["{予約|よやく}した（　）、{席|せき}がなかった。","のに",["ので","から","ため"],"～のに menyatakan hasil yang di luar harapan.","Padahal sudah reservasi, tempat duduknya tidak ada."],
+      ["{来月|らいげつ}から{大阪|おおさか}で{働|はたら}くことに（　）。","なりました",["ありました","おきました","みました"],"～ことになる: keputusan yang ditetapkan pihak lain atau keadaan.","Mulai bulan depan saya akan bekerja di Osaka."]
+    ]
+  },
+  N2: {
+    kosakata: [
+      ["傾向","けいこう","kecenderungan","{若者|わかもの}は{本|ほん}を{読|よ}まない{傾向|けいこう}がある。","Anak muda cenderung tidak membaca buku."],
+      ["維持","いじ","pemeliharaan, mempertahankan","{健康|けんこう}を{維持|いじ}するために{運動|うんどう}している。","Saya berolahraga untuk menjaga kesehatan."],
+      ["把握","はあく","pemahaman menyeluruh","まず{現状|げんじょう}を{把握|はあく}する{必要|ひつよう}がある。","Pertama-tama perlu memahami kondisi saat ini."],
+      ["妥当","だとう","wajar, tepat","その{判断|はんだん}は{妥当|だとう}だと{思|おも}う。","Menurut saya keputusan itu tepat."],
+      ["促す","うながす","mendorong, mendesak","{政府|せいふ}は{企業|きぎょう}に{改善|かいぜん}を{促|うなが}した。","Pemerintah mendesak perusahaan melakukan perbaikan."],
+      ["著しい","いちじるしい","sangat mencolok","{技術|ぎじゅつ}の{進歩|しんぽ}が{著|いちじる}しい。","Kemajuan teknologinya sangat pesat."],
+      ["矛盾","むじゅん","kontradiksi","{彼|かれ}の{説明|せつめい}には{矛盾|むじゅん}がある。","Ada kontradiksi dalam penjelasannya."],
+      ["削減","さくげん","pengurangan","{会社|かいしゃ}は{経費|けいひ}の{削減|さくげん}を{進|すす}めている。","Perusahaan sedang memangkas biaya."],
+      ["臨時","りんじ","sementara, darurat","{大雪|おおゆき}のため、{学校|がっこう}は{臨時|りんじ}{休校|きゅうこう}になった。","Karena salju lebat, sekolah diliburkan sementara."],
+      ["怠る","おこたる","lalai","{点検|てんけん}を{怠|おこた}ると、{事故|じこ}につながる。","Kalau lalai memeriksa, bisa berujung kecelakaan."],
+      ["概要","がいよう","ringkasan","{計画|けいかく}の{概要|がいよう}を{説明|せつめい}する。","Menjelaskan ringkasan rencana."],
+      ["見積もり","みつもり","penawaran harga","{見積|みつ}もりを{送|おく}ります。","Kami kirim penawaran harganya."],
+      ["契約","けいやく","kontrak","{契約|けいやく}を{更新|こうしん}した。","Memperbarui kontrak."],
+      ["請求","せいきゅう","penagihan","{料金|りょうきん}を{請求|せいきゅう}する。","Menagih biaya."],
+      ["納期","のうき","tenggat pengiriman","{納期|のうき}を{守|まも}る。","Menepati tenggat pengiriman."],
+      ["手配","てはい","pengaturan","{車|くるま}を{手配|てはい}しました。","Sudah mengatur mobil."],
+      ["遅延","ちえん","keterlambatan","{船|ふね}の{到着|とうちゃく}に{遅延|ちえん}が{発生|はっせい}した。","Kedatangan kapal terlambat."],
+      ["承認","しょうにん","persetujuan","{部長|ぶちょう}の{承認|しょうにん}が{必要|ひつよう}だ。","Perlu persetujuan kepala bagian."],
+      ["保留","ほりゅう","ditangguhkan","{返事|へんじ}を{保留|ほりゅう}する。","Menunda memberi jawaban."],
+      ["徹底","てってい","menyeluruh","{安全|あんぜん}{管理|かんり}を{徹底|てってい}する。","Menjalankan manajemen keselamatan secara menyeluruh."],
+      ["円滑","えんかつ","lancar","{会議|かいぎ}は{円滑|えんかつ}に{進|すす}んだ。","Rapat berjalan lancar."],
+      ["慎重","しんちょう","hati-hati","{慎重|しんちょう}に{検討|けんとう}する。","Mempertimbangkan dengan hati-hati."],
+      ["補う","おぎなう","melengkapi, menutupi","{不足|ふそく}を{補|おぎな}う。","Menutupi kekurangan."],
+      ["伴う","ともなう","disertai","{変化|へんか}には{不安|ふあん}が{伴|ともな}う。","Perubahan disertai rasa cemas."],
+      ["滞在","たいざい","tinggal sementara","{京都|きょうと}に{三日間|みっかかん}{滞在|たいざい}した。","Tinggal tiga hari di Kyoto."]
+    ],
+    kanji: [
+      ["偏る","かたよる","berat sebelah"],["漂う","ただよう","mengapung, melayang"],["拒む","こばむ","menolak"],["培う","つちかう","memupuk, membina"],["覆す","くつがえす","membalikkan"],
+      ["曖昧","あいまい","ambigu"],["柔軟","じゅうなん","luwes"],["廃棄","はいき","pembuangan"],["収益","しゅうえき","pendapatan, laba"],["契約","けいやく","kontrak"],
+      ["輸入","ゆにゅう","impor"],
+      ["貨物","かもつ","kargo"],
+      ["倉庫","そうこ","gudang"],
+      ["精算","せいさん","penyelesaian biaya"],
+      ["拡大","かくだい","perluasan"],
+      ["募集","ぼしゅう","perekrutan"],
+      ["抑える","おさえる","menekan"],
+      ["携帯","けいたい","bawaan"]
+    ],
+    tata: [
+      ["{調査|ちょうさ}の{結果|けっか}に（　）、{計画|けいかく}を{見直|みなお}す。","{基|もと}づいて",["{反|はん}して","{先立|さきだ}って","{際|さい}して"],"～に{基|もと}づいて: berdasarkan.","Rencana ditinjau ulang berdasarkan hasil survei."],
+      ["{引|ひ}き{受|う}けた（　）は、{最後|さいご}までやるべきだ。","{以上|いじょう}",["{一方|いっぽう}","{反面|はんめん}","{次第|しだい}"],"～{以上|いじょう}は: karena sudah ..., maka (kewajiban/tekad).","Karena sudah menyanggupi, harus dikerjakan sampai tuntas."],
+      ["{詳|くわ}しいことが{分|わ}かり（　）、ご{連絡|れんらく}します。","{次第|しだい}",["{次第|しだい}で","つつ","かけ"],"Bentuk ます (tanpa ます) + {次第|しだい}: segera setelah.","Segera setelah detailnya diketahui, kami akan menghubungi Anda."],
+      ["{体|からだ}に{悪|わる}いと{知|し}り（　）、たばこがやめられない。","つつも",["ぬきで","ながらこそ","かねて"],"～つつも: meskipun (bertentangan dengan kesadaran sendiri).","Meski tahu buruk bagi tubuh, tidak bisa berhenti merokok."],
+      ["そのご{依頼|いらい}はお{引|ひ}き{受|う}けし（　）。","かねます",["かねません","っこないです","ぎみです"],"～かねる: penolakan halus 'sulit untuk/tidak dapat'. ～かねない berarti 'bisa saja (hal buruk)'.","Permintaan tersebut tidak dapat kami terima."],
+      ["{彼|かれ}は{専門家|せんもんか}（　）、この{分野|ぶんや}に{詳|くわ}しい。","だけあって",["どころか","にしては","ばかりに"],"～だけあって: pantas saja, sesuai dengan statusnya.","Pantas saja ahli, dia sangat paham bidang ini."],
+      ["{経験|けいけん}の{有無|うむ}に（　）、{応募|おうぼ}できます。","かかわらず",["ともなって","そって","かぎって"],"～にかかわらず: tanpa memandang.","Bisa melamar, ada atau tidak ada pengalaman."],
+      ["{台風|たいふう}の{接近|せっきん}に（　）、{出港|しゅっこう}が{延期|えんき}された。","伴い",["反し","比べ","際し"],"～に{伴|ともな}い: seiring, sebagai akibat dari.","Keberangkatan kapal ditunda karena topan mendekat."],
+      ["{値上|ねあ}げせ（　）をえない{状況|じょうきょう}だ。","ざる",["ずに","ぬ","まい"],"～ざるをえない: terpaksa.","Situasinya memaksa kami menaikkan harga."],
+      ["{説明|せつめい}を{聞|き}いた（　）で、{契約|けいやく}するか{決|き}めます。","うえ",["すえ","おり","きり"],"～た{上|うえ}で: setelah ... lalu (mempertimbangkan).","Saya putuskan soal kontrak setelah mendengar penjelasan."]
+    ]
+  },
+  N1: {
+    kosakata: [
+      ["顕著","けんちょ","nyata, mencolok","{改革|かいかく}の{効果|こうか}が{顕著|けんちょ}に{表|あらわ}れた。","Dampak reformasi terlihat nyata."],
+      ["懸念","けねん","kekhawatiran","{景気|けいき}の{悪化|あっか}が{懸念|けねん}されている。","Memburuknya ekonomi dikhawatirkan."],
+      ["是正","ぜせい","koreksi, pembenahan","{格差|かくさ}の{是正|ぜせい}が{急務|きゅうむ}だ。","Membenahi kesenjangan adalah tugas mendesak."],
+      ["妨げる","さまたげる","menghalangi","{騒音|そうおん}が{睡眠|すいみん}を{妨|さまた}げている。","Kebisingan mengganggu tidur."],
+      ["煩わしい","わずらわしい","merepotkan","{手続|てつづ}きが{煩|わずら}わしくて{困|こま}る。","Prosedurnya merepotkan sekali."],
+      ["網羅","もうら","mencakup seluruhnya","この{辞典|じてん}は{専門|せんもん}{用語|ようご}を{網羅|もうら}している。","Kamus ini mencakup semua istilah teknis."],
+      ["形骸化","けいがいか","tinggal formalitas","{会議|かいぎ}が{形骸化|けいがいか}している。","Rapatnya tinggal formalitas."],
+      ["踏襲","とうしゅう","meneruskan cara lama","{新|しん}{社長|しゃちょう}は{前任者|ぜんにんしゃ}の{方針|ほうしん}を{踏襲|とうしゅう}した。","Direktur baru meneruskan kebijakan pendahulunya."],
+      ["潔い","いさぎよい","ksatria, lapang dada","{彼|かれ}は{潔|いさぎよ}く{負|ま}けを{認|みと}めた。","Dia mengakui kekalahan dengan lapang dada."],
+      ["齟齬","そご","ketidaksesuaian","{両者|りょうしゃ}の{認識|にんしき}に{齟齬|そご}が{生|しょう}じた。","Timbul ketidaksesuaian pemahaman antara kedua pihak."],
+      ["斡旋","あっせん","perantaraan","{知人|ちじん}の{斡旋|あっせん}で{就職|しゅうしょく}した。","Mendapat kerja lewat perantaraan kenalan."],
+      ["遵守","じゅんしゅ","kepatuhan","{法律|ほうりつ}を{遵守|じゅんしゅ}する。","Mematuhi hukum."],
+      ["裁量","さいりょう","kewenangan memutuskan","{担当者|たんとうしゃ}の{裁量|さいりょう}に{任|まか}せる。","Diserahkan pada pertimbangan petugas."],
+      ["暫定","ざんてい","sementara","{暫定|ざんてい}の{予算|よさん}を{組|く}む。","Menyusun anggaran sementara."],
+      ["逼迫","ひっぱく","mendesak, menipis","{需給|じゅきゅう}が{逼迫|ひっぱく}している。","Pasokan dan permintaan sedang ketat."],
+      ["拍車","はくしゃ","pemacu","{円安|えんやす}が{値上|ねあ}げに{拍車|はくしゃ}をかけた。","Yen yang lemah memacu kenaikan harga."],
+      ["目処","めど","perkiraan selesai","{復旧|ふっきゅう}の{目処|めど}が{立|た}たない。","Belum ada perkiraan kapan pulih."],
+      ["脆い","もろい","rapuh","この{岩|いわ}は{脆|もろ}い。","Batu ini rapuh."],
+      ["著す","あらわす","menulis (buku)","{彼|かれ}は{多|おお}くの{本|ほん}を{著|あらわ}した。","Dia menulis banyak buku."],
+      ["募る","つのる","makin kuat; menghimpun","{不安|ふあん}が{募|つの}る。","Rasa cemas makin menjadi."],
+      ["賄賂","わいろ","suap","{彼|かれ}は{賄賂|わいろ}を{断|ことわ}った。","Dia menolak suap."],
+      ["軋轢","あつれき","gesekan, perselisihan","{部門|ぶもん}{間|かん}に{軋轢|あつれき}が{生|しょう}じた。","Timbul gesekan antarbagian."],
+      ["示唆","しさ","isyarat","{調査|ちょうさ}は{改善|かいぜん}の{必要性|ひつようせい}を{示唆|しさ}している。","Survei mengisyaratkan perlunya perbaikan."],
+      ["敢えて","あえて","sengaja, berani","{敢|あ}えて{反対|はんたい}{意見|いけん}を{述|の}べた。","Sengaja menyampaikan pendapat berbeda."],
+      ["滞り","とどこおり","hambatan","{式|しき}は{滞|とどこお}りなく{終|お}わった。","Upacara selesai tanpa hambatan."]
+    ],
+    kanji: [
+      ["憂鬱","ゆううつ","murung"],["忖度","そんたく","menebak keinginan orang lain"],["蔑ろ","ないがしろ","mengabaikan, meremehkan"],["漸く","ようやく","akhirnya"],["滞る","とどこおる","tersendat"],
+      ["賄う","まかなう","mencukupi biaya"],["携わる","たずさわる","terlibat dalam pekerjaan"],["脆弱","ぜいじゃく","rapuh"],["逸脱","いつだつ","penyimpangan"],["払拭","ふっしょく","menghapus sampai bersih"],
+      ["躊躇","ちゅうちょ","ragu-ragu"],
+      ["杜撰","ずさん","ceroboh"],
+      ["辻褄","つじつま","kesesuaian logika"],
+      ["軒並み","のきなみ","hampir semuanya"],
+      ["覚束ない","おぼつかない","tidak meyakinkan"],
+      ["煽る","あおる","menghasut"],
+      ["委ねる","ゆだねる","menyerahkan"],
+      ["貶める","おとしめる","merendahkan"]
+    ],
+    tata: [
+      ["{社長|しゃちょう}の{辞任|じにん}を（　）、{会社|かいしゃ}は{大|おお}きく{変|か}わった。","{皮切|かわき}りに",["{限|かぎ}りに","よそに","ものともせず"],"～を{皮切|かわき}りに: diawali dengan ... (lalu berlanjut).","Berawal dari pengunduran diri direktur, perusahaan banyak berubah."],
+      ["{親|おや}の{心配|しんぱい}を（　）、{彼|かれ}は{一人|ひとり}で{旅|たび}に{出|で}た。","よそに",["おいて","もって","{皮切|かわき}りに"],"～をよそに: tanpa menghiraukan.","Tanpa menghiraukan kekhawatiran orang tua, dia bepergian sendirian."],
+      ["{一度|いちど}{引|ひ}き{受|う}けたからには、{途中|とちゅう}でやめる（　）。","わけにはいかない",["にかたくない","までもない","にたえない"],"～わけにはいかない: tidak bisa (karena alasan moral/sosial).","Karena sudah menyanggupi, tidak bisa berhenti di tengah jalan."],
+      ["{彼|かれ}の{悔|くや}しさは{想像|そうぞう}（　）。","にかたくない",["にたりない","ずにはおかない","までもない"],"～にかたくない: tidak sulit untuk (dibayangkan).","Tidak sulit membayangkan rasa kesalnya."],
+      ["{専門家|せんもんか}（　）、この{問題|もんだい}を{解決|かいけつ}するのは{難|むずか}しい。","ですら",["ならでは","なりに","まみれ"],"～ですら: bahkan ... pun.","Bahkan ahli pun sulit memecahkan masalah ini."],
+      ["この{味|あじ}は、{老舗|しにせ}（　）のものだ。","ならでは",["まみれ","ずくめ","たりとも"],"～ならではの: hanya bisa ada pada ..., khas.","Rasa ini khas toko yang sudah lama berdiri."],
+      ["{理由|りゆう}の（　）を{問|と}わず、{返金|へんきん}はできません。","いかん",["ゆえ","かぎり","きわみ"],"～いかんを{問|と}わず: apa pun ... -nya.","Apa pun alasannya, uang tidak bisa dikembalikan."],
+      ["{彼|かれ}は{家族|かぞく}を（　）して、{仕事|しごと}に{打|う}ち{込|こ}んだ。","犠牲に",["基に","境に","機に"],"～を{犠牲|ぎせい}にする: mengorbankan.","Dia mengorbankan keluarga demi pekerjaan."],
+      ["{聞|き}く（　）{耐|た}えない{悪口|わるぐち}だった。","に",["を","で","と"],"～に{耐|た}えない: tidak tahan untuk.","Itu makian yang tak tahan didengar."],
+      ["{子供|こども}（　）まだしも、{大人|おとな}がそんなことをするとは。","なら",["こそ","さえ","まで"],"～ならまだしも: kalau ... masih bisa dimaklumi.","Kalau anak-anak masih wajar, tapi orang dewasa berbuat begitu?"]
+    ]
+  }
+};
+
+/* ===== Data kana: "huruf:romaji". Katakana dibuat otomatis dari hiragana ===== */
+const KANA_DASAR = "あ:a い:i う:u え:e お:o か:ka き:ki く:ku け:ke こ:ko さ:sa し:shi す:su せ:se そ:so た:ta ち:chi つ:tsu て:te と:to な:na に:ni ぬ:nu ね:ne の:no は:ha ひ:hi ふ:fu へ:he ほ:ho ま:ma み:mi む:mu め:me も:mo や:ya ゆ:yu よ:yo ら:ra り:ri る:ru れ:re ろ:ro わ:wa を:wo ん:n";
+const KANA_DAKUTEN = "が:ga ぎ:gi ぐ:gu げ:ge ご:go ざ:za じ:ji ず:zu ぜ:ze ぞ:zo だ:da ぢ:ji(di) づ:zu(du) で:de ど:do ば:ba び:bi ぶ:bu べ:be ぼ:bo ぱ:pa ぴ:pi ぷ:pu ぺ:pe ぽ:po";
+
+/* =====================================================================
+   PENYIMPANAN PROGRES (localStorage)
+   ===================================================================== */
+const KUNCI = "belajarJepang.v1";
+const LEVEL = Object.keys(DATA);
+const progresKosong = () => ({ kartu:{}, soal:{}, kuis:{}, streak:0, terbaik:0, hariTerakhir:"" });
+
+let progres = progresKosong();
+let bisaSimpan = true;
+try {
+  const tersimpan = JSON.parse(localStorage.getItem(KUNCI));
+  if (tersimpan) progres = Object.assign(progresKosong(), tersimpan);
+} catch (e) { bisaSimpan = false; }
+
+function simpan(){
+  try { localStorage.setItem(KUNCI, JSON.stringify(progres)); }
+  catch (e) { bisaSimpan = false; }
+}
+
+/* Tanggal lokal (bukan UTC) dalam format YYYY-MM-DD */
+function tanggal(geser = 0){
+  const d = new Date();
+  d.setDate(d.getDate() + geser);
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+
+/* Dipanggil setiap kali pengguna menjawab, untuk menghitung streak harian */
+function catatBelajar(){
+  const hariIni = tanggal();
+  if (progres.hariTerakhir === hariIni) return;
+  progres.streak = progres.hariTerakhir === tanggal(-1) ? progres.streak + 1 : 1;
+  progres.terbaik = Math.max(progres.terbaik, progres.streak);
+  progres.hariTerakhir = hariIni;
+}
+
+/* Streak dianggap putus kalau tidak belajar kemarin maupun hari ini */
+function streakSekarang(){
+  return (progres.hariTerakhir === tanggal() || progres.hariTerakhir === tanggal(-1)) ? progres.streak : 0;
+}
+
+/* =====================================================================
+   FUNGSI BANTU
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const ruby = t => t.replace(/\{([^|{}]+)\|([^{}]*)\}/g, (_, k, f) => f ? `<ruby>${k}<rt>${f}</rt></ruby>` : k);
+
+function acak(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* Kunci unik tiap materi, agar progres tidak tertukar saat data ditambah */
+const idKosakata = (lv, v) => `${lv}:${v[0]}`;
+const idKanji = (lv, k) => `${lv}:kanji:${k[0]}`;
+const idTata = (lv, t) => `${lv}:tata:${t[0]}`;
+
+/* Kartu dikuasai jika kotak >= 3; soal dikuasai jika benar 2 kali berturut-turut */
+const kartuKuasai = id => (progres.kartu[id]?.kotak || 0) >= 3;
+const soalKuasai = id => (progres.soal[id] || 0) >= 2;
+
+function persenLevel(lv){
+  const d = DATA[lv];
+  const total = d.kosakata.length + d.kanji.length + d.tata.length;
+  const kuasai = d.kosakata.filter(v => kartuKuasai(idKosakata(lv, v))).length
+    + d.kanji.filter(k => soalKuasai(idKanji(lv, k))).length
+    + d.tata.filter(t => soalKuasai(idTata(lv, t))).length;
+  return total ? Math.round(kuasai / total * 100) : 0;
+}
+
+/* =====================================================================
+   KEADAAN APLIKASI DAN NAVIGASI
+   ===================================================================== */
+const MENU = [["beranda","⛩️ Beranda"],["kana","🎏 Kana"],["kosakata","🍡 Kosakata"],["tata","🎋 Tata Bahasa"],["kanji","🖌️ Kanji"],["jadwal","📅 Jadwal Ujian"],["statistik","🎯 Statistik"]];
+let halaman = "beranda";
+let level = "N5";
+let pintasan = null; // fungsi pintasan keyboard milik halaman aktif
+
+const opsi = { kanaJenis:"hira", dakuten:false, kanaMode:"kartu", kanaArah:"romajiKeKana", kanaAcak:true, furiDepan:false, kanjiMode:"arti" };
+
+function buka(nama){
+  halaman = nama;
+  document.body.dataset.halaman = nama; // animasi hanya tampil di beranda
+  pintasan = null;
+  $("#navigasi").innerHTML = MENU.map(([k, n]) =>
+    `<button type="button" data-h="${k}" class="${k === halaman ? "aktif" : ""}">${n}</button>`).join("");
+  document.querySelectorAll("#navigasi button").forEach(b => b.onclick = () => buka(b.dataset.h));
+  ({ beranda:hBeranda, kana:hKana, kosakata:hKosakata, tata:hTata, kanji:hKanji, statistik:hStatistik, jadwal:hJadwal })[nama]();
+  window.scrollTo(0, 0);
+}
+
+/* Tombol pilihan level yang dipakai di halaman latihan */
+function barisLevel(){
+  return `<div class="baris">${LEVEL.map(l =>
+    `<button type="button" class="pil ${l === level ? "aktif" : ""}" data-lv="${l}">${l}</button>`).join("")}</div>`;
+}
+function pasangLevel(){
+  document.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { level = b.dataset.lv; buka(halaman); });
+}
+
+/* =====================================================================
+   HALAMAN BERANDA
+   ===================================================================== */
+function hBeranda(){
+  $("#isi").innerHTML = `
+    ${spanduk()}<h1>ようこそ！ Selamat datang di Ara no Yume Michi</h1>
+    <p><i>夢へ続く学び道</i> · Jalan belajar menuju impian</p>
+    <p class="redup">Pilih level, lalu pilih jenis latihan. Streak saat ini: <b>${streakSekarang()} hari</b>.</p>
+    ${bisaSimpan ? "" : `<p style="color:var(--salah)">Penyimpanan browser tidak tersedia, progres akan hilang saat halaman ditutup.</p>`}
+    <div class="grid">${LEVEL.map(l => `
+      <button type="button" class="kartu level ${l === level ? "aktif" : ""}" data-pilih="${l}">
+        <b>${l}</b>
+        <div class="batang"><i style="width:${persenLevel(l)}%"></i></div>
+        <div class="redup">Progres ${persenLevel(l)}%</div>
+      </button>`).join("")}
+    </div>
+    ${kotakHitungMundur()}
+    <h2>Latihan level ${level}</h2>
+    <div class="baris">
+      <button type="button" class="tombol utama" data-ke="kosakata">Flashcard kosakata</button>
+      <button type="button" class="tombol" data-ke="tata">Kuis tata bahasa</button>
+      <button type="button" class="tombol" data-ke="kanji">Kuis kanji</button>
+      <button type="button" class="tombol" data-ke="kana">Latihan kana</button>
+    </div>
+    <p class="redup">Progres dihitung dari kosakata, kanji, dan tata bahasa yang sudah dikuasai.</p>`;
+  document.querySelectorAll("[data-pilih]").forEach(b => b.onclick = () => { level = b.dataset.pilih; buka("beranda"); });
+  document.querySelectorAll("[data-ke]").forEach(b => b.onclick = () => buka(b.dataset.ke));
+}
+
+/* =====================================================================
+   MESIN KUIS (dipakai oleh kana, tata bahasa, dan kanji)
+   daftar: [{soal, benar, salah:[..], penjelasan, id}]
+   ===================================================================== */
+function jalankanKuis(wadah, daftar, jenis, ulangi){
+  let ke = 0, skor = 0;
+
+  function tampil(){
+    if (ke >= daftar.length){
+      pintasan = null;
+      wadah.innerHTML = `<div class="kartu soal">
+        <div class="angka">${skor} / ${daftar.length}</div>
+        <p>Kuis selesai. Akurasi sesi ini ${Math.round(skor / daftar.length * 100)}%.</p>
+        <button type="button" class="tombol utama" id="ulang">Kuis lagi</button></div>`;
+      $("#ulang").onclick = ulangi;
+      return;
+    }
+    const q = daftar[ke];
+    const pilihan = acak([q.benar, ...q.salah]);
+    let sudah = false;
+
+    wadah.innerHTML = `
+      <div class="batang"><i style="width:${ke / daftar.length * 100}%"></i></div>
+      <div class="redup">Soal ${ke + 1} dari ${daftar.length} · Benar ${skor}</div>
+      <div class="kartu soal">${q.soal}</div>
+      <div class="pilihan">${pilihan.map((p, i) =>
+        `<button type="button" class="tombol" data-i="${i}">${ruby(p)}</button>`).join("")}</div>
+      <div id="umpan" aria-live="polite"></div>`;
+
+    const tombol = [...wadah.querySelectorAll(".pilihan button")];
+    function jawab(i){
+      if (sudah || !tombol[i]) return;
+      sudah = true;
+      const tepat = pilihan[i] === q.benar;
+      if (tepat) skor++; else tombol[i].classList.add("salah");
+      tombol[pilihan.indexOf(q.benar)].classList.add("benar");
+      tombol.forEach(b => b.disabled = true);
+
+      // Catat hasil untuk statistik dan penguasaan
+      const s = progres.kuis[jenis] || (progres.kuis[jenis] = { benar:0, total:0 });
+      s.total++; if (tepat) s.benar++;
+      if (q.id) progres.soal[q.id] = tepat ? (progres.soal[q.id] || 0) + 1 : 0;
+      catatBelajar(); simpan();
+
+      $("#umpan").innerHTML = `<div class="kartu penjelasan"><div>${semangat(tepat)}</div>
+        <b style="color:var(--${tepat ? "benar" : "salah"})">${tepat ? "Benar!" : "Belum tepat."}</b>
+        <div>${q.penjelasan}</div>
+        <div class="baris"><button type="button" class="tombol utama" id="lanjut">Lanjut</button></div></div>`;
+      $("#lanjut").onclick = () => { ke++; tampil(); };
+      $("#lanjut").focus();
+    }
+    tombol.forEach(b => b.onclick = () => jawab(+b.dataset.i));
+    pintasan = e => { if ("1234".includes(e.key)) jawab(+e.key - 1); };
+  }
+  tampil();
+}
+
+/* Ambil maksimal 10 soal; yang belum dikuasai didahulukan */
+function pilihSoal(items, ambilId){
+  const belum = acak(items.filter(x => !soalKuasai(ambilId(x))));
+  const sudah = acak(items.filter(x => soalKuasai(ambilId(x))));
+  return acak(belum.concat(sudah).slice(0, 10));
+}
+
+/* =====================================================================
+   HALAMAN KANA
+   ===================================================================== */
+function daftarKana(){
+  const teks = opsi.dakuten ? KANA_DASAR + " " + KANA_DAKUTEN : KANA_DASAR;
+  const hira = teks.split(" ").map(s => { const [k, r] = s.split(":"); return { k, r }; });
+  // Katakana = kode Unicode hiragana + 0x60
+  const kata = hira.map(x => ({ k:String.fromCharCode(x.k.charCodeAt(0) + 0x60), r:x.r }));
+  return opsi.kanaJenis === "hira" ? hira : opsi.kanaJenis === "kata" ? kata : hira.concat(kata);
+}
+
+function hKana(){
+  const pil = (kunci, nilai, nama) =>
+    `<button type="button" class="pil ${opsi[kunci] === nilai ? "aktif" : ""}" data-k="${kunci}" data-v="${nilai}">${nama}</button>`;
+  $("#isi").innerHTML = `
+    <h1>🎏 Latihan Kana</h1>
+    <div class="baris">${pil("kanaJenis","hira","Hiragana")}${pil("kanaJenis","kata","Katakana")}${pil("kanaJenis","campur","Campuran")}
+      <label class="cek"><input type="checkbox" id="dakuten" ${opsi.dakuten ? "checked" : ""}> Dakuten</label></div>
+    <div class="baris">${pil("kanaMode","kartu","Flashcard")}${pil("kanaMode","kuis","Kuis")}</div>
+    <div id="area"></div>`;
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { opsi[b.dataset.k] = b.dataset.v; buka("kana"); });
+  $("#dakuten").onchange = e => { opsi.dakuten = e.target.checked; buka("kana"); };
+  if (opsi.kanaMode === "kartu") kanaKartu(); else kanaKuis();
+}
+
+function kanaKartu(){
+  const asli = daftarKana();
+  let urut = opsi.kanaAcak ? acak(asli) : asli;
+  let i = 0, terbuka = false;
+  $("#area").innerHTML = `
+    <label class="cek"><input type="checkbox" id="acak" ${opsi.kanaAcak ? "checked" : ""}> Urutan acak</label>
+    <button type="button" class="kartu flip" id="kartu"></button>
+    <div class="baris" style="justify-content:center"><button type="button" class="tombol" id="dengarKana">🔊 Dengar</button></div>
+    <div class="dua"><button type="button" class="tombol" id="mundur">← Sebelumnya</button>
+    <button type="button" class="tombol utama" id="maju">Berikutnya →</button></div>`;
+  function tampil(){
+    const x = urut[i];
+    $("#kartu").innerHTML = `<div class="besar">${x.k}</div>
+      <div class="arti">${terbuka ? x.r : "&nbsp;"}</div>
+      <div class="redup">${i + 1} / ${urut.length} · ketuk untuk ${terbuka ? "menutup" : "melihat romaji"}</div>`;
+  }
+  const geser = n => { i = (i + n + urut.length) % urut.length; terbuka = false; catatBelajar(); simpan(); tampil(); };
+  $("#kartu").onclick = () => { terbuka = !terbuka; tampil(); };
+  $("#dengarKana").onclick = () => ucapkan(urut[i].k);
+  $("#maju").onclick = () => geser(1);
+  $("#mundur").onclick = () => geser(-1);
+  $("#acak").onchange = e => { opsi.kanaAcak = e.target.checked; buka("kana"); };
+  pintasan = e => {
+    if (e.key === "ArrowRight") geser(1);
+    if (e.key === "ArrowLeft") geser(-1);
+    if (e.key === " " && e.target.tagName !== "BUTTON"){ e.preventDefault(); $("#kartu").click(); }
+  };
+  tampil();
+}
+
+function kanaKuis(){
+  const keKana = opsi.kanaArah === "romajiKeKana";
+  $("#area").innerHTML = `
+    <label class="cek">Arah:
+      <select id="arah">
+        <option value="romajiKeKana">Baca romaji → pilih kana</option>
+        <option value="kanaKeRomaji">Lihat kana → pilih romaji</option>
+      </select></label>
+    <div id="kuis"></div>`;
+  $("#arah").value = opsi.kanaArah;
+  $("#arah").onchange = e => { opsi.kanaArah = e.target.value; buka("kana"); };
+
+  const semua = daftarKana();
+  const mulai = () => {
+    const daftar = acak(semua).slice(0, 10).map(x => {
+      // Pengecoh harus beda bacaan; pada mode campuran dipilih dari jenis huruf yang sama
+      const sejenis = semua.filter(y => y.r.split("(")[0] !== x.r.split("(")[0] && (y.k < "ァ") === (x.k < "ァ"));
+      const lain = acak(sejenis).slice(0, 3);
+      return {
+        soal: `<div class="besar">${keKana ? x.r : x.k}</div>`,
+        benar: keKana ? x.k : x.r,
+        salah: lain.map(y => keKana ? y.k : y.r),
+        penjelasan: `${x.k} dibaca <b>${x.r}</b>.`
+      };
+    });
+    jalankanKuis($("#kuis"), daftar, "kana", mulai);
+  };
+  mulai();
+}
+
+/* =====================================================================
+   HALAMAN KOSAKATA (pengulangan berjarak sederhana, sistem kotak Leitner)
+   Kotak 0–5. "Tahu" naik satu kotak, "Belum tahu" kembali ke kotak 0.
+   Makin rendah kotaknya, makin besar peluang kartu muncul.
+   ===================================================================== */
+const BOBOT = [12, 7, 4, 2, 1, 0.5];
+const BOBOT_BARU = 8;
+
+function pilihKartu(lv, idSebelumnya){
+  // Hindari kartu yang sama muncul dua kali berturut-turut
+  const calon = DATA[lv].kosakata.filter(v => idKosakata(lv, v) !== idSebelumnya);
+  if (!calon.length) return DATA[lv].kosakata[0];
+  const bobot = calon.map(v => {
+    const c = progres.kartu[idKosakata(lv, v)];
+    return c ? BOBOT[c.kotak] : BOBOT_BARU;
+  });
+  let r = Math.random() * bobot.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < calon.length; i++){
+    r -= bobot[i];
+    if (r <= 0) return calon[i];
+  }
+  return calon[calon.length - 1];
+}
+
+function hKosakata(){
+  $("#isi").innerHTML = `
+    <h1>🍡 Flashcard Kosakata</h1>
+    ${barisLevel()}
+    <label class="cek"><input type="checkbox" id="furi" ${opsi.furiDepan ? "checked" : ""}> Tampilkan furigana di depan</label>
+    <div id="info" class="redup"></div>
+    <div class="kartu flip" id="kartu" role="button" tabindex="0" aria-live="polite"></div>
+    <div id="aksi"></div>`;
+  pasangLevel();
+
+  let v = pilihKartu(level), terbuka = false;
+
+  function tampil(){
+    const total = DATA[level].kosakata.length;
+    const kuasai = DATA[level].kosakata.filter(x => kartuKuasai(idKosakata(level, x))).length;
+    $("#info").textContent = `Dikuasai ${kuasai} dari ${total} kartu ${level}`;
+    const [kanji, furi, arti, contoh, artiContoh] = v;
+    $("#kartu").innerHTML = terbuka
+      ? `<div class="furi">${furi}</div><div class="besar">${kanji}</div><div class="arti">${arti}</div>
+         <div>${tombolSuara(furi)}</div>
+         <div class="contoh">${ruby(contoh)} ${tombolSuara(polos(contoh))}<div class="redup">${artiContoh}</div></div>`
+      : `${opsi.furiDepan ? `<div class="furi">${furi}</div>` : ""}<div class="besar">${kanji}</div>
+         <div class="redup">Ketuk untuk melihat jawaban</div>`;
+    $("#aksi").innerHTML = terbuka
+      ? `<div class="dua"><button type="button" class="tombol bahaya" id="belum">Belum tahu (1)</button>
+         <button type="button" class="tombol utama" id="tahu">Tahu (2)</button></div>`
+      : `<button type="button" class="tombol utama" style="width:100%" id="balik">Lihat jawaban (spasi)</button>`;
+    if (terbuka){
+      $("#belum").onclick = () => nilai(false);
+      $("#tahu").onclick = () => nilai(true);
+    } else $("#balik").onclick = balik;
+  }
+  function balik(){ terbuka = !terbuka; tampil(); }
+  function nilai(tahu){
+    const id = idKosakata(level, v);
+    const c = progres.kartu[id] || { kotak:0 };
+    c.kotak = tahu ? Math.min(c.kotak + 1, 5) : 0;
+    progres.kartu[id] = c;
+    catatBelajar(); simpan();
+    v = pilihKartu(level, id); terbuka = false; tampil();
+  }
+
+  $("#kartu").onclick = balik;
+  $("#furi").onchange = e => { opsi.furiDepan = e.target.checked; tampil(); };
+  pintasan = e => {
+    if ((e.key === " " || e.key === "Enter") && e.target.tagName !== "BUTTON" && e.target.tagName !== "INPUT"){ e.preventDefault(); balik(); }
+    if (terbuka && e.key === "1") nilai(false);
+    if (terbuka && e.key === "2") nilai(true);
+  };
+  tampil();
+}
+
+/* =====================================================================
+   HALAMAN KUIS TATA BAHASA
+   ===================================================================== */
+function hTata(){
+  $("#isi").innerHTML = `<h1>🎋 Kuis Tata Bahasa</h1>${barisLevel()}<div id="kuis"></div>`;
+  pasangLevel();
+  const mulai = () => {
+    const daftar = pilihSoal(DATA[level].tata, t => idTata(level, t)).map(t => ({
+      id: idTata(level, t),
+      soal: `<div class="teks">${ruby(t[0])}</div>`,
+      benar: t[1], salah: t[2],
+      penjelasan: `${ruby(t[3])}<div class="redup">Arti: ${t[4]}</div>`
+    }));
+    jalankanKuis($("#kuis"), daftar, "tata", mulai);
+  };
+  mulai();
+}
+
+/* =====================================================================
+   HALAMAN KUIS KANJI
+   ===================================================================== */
+function hKanji(){
+  $("#isi").innerHTML = `<h1>🖌️ Kuis Kanji</h1>${barisLevel()}
+    <label class="cek">Tebak:
+      <select id="mode"><option value="arti">Arti</option><option value="bacaan">Bacaan</option></select></label>
+    <div id="kuis"></div>`;
+  pasangLevel();
+  $("#mode").value = opsi.kanjiMode;
+  $("#mode").onchange = e => { opsi.kanjiMode = e.target.value; buka("kanji"); };
+
+  const idx = opsi.kanjiMode === "bacaan" ? 1 : 2;
+  const mulai = () => {
+    const daftar = pilihSoal(DATA[level].kanji, k => idKanji(level, k)).map(k => {
+      const lain = [...new Set(DATA[level].kanji.map(x => x[idx]).filter(x => x !== k[idx]))];
+      return {
+        id: idKanji(level, k),
+        soal: `<div class="besar">${k[0]}</div><div class="redup">Apa ${idx === 1 ? "bacaannya" : "artinya"}?</div>`,
+        benar: k[idx], salah: acak(lain).slice(0, 3),
+        penjelasan: `<b>${k[0]}</b> (${k[1]}) = ${k[2]}`
+      };
+    });
+    jalankanKuis($("#kuis"), daftar, "kanji", mulai);
+  };
+  mulai();
+}
+
+/* =====================================================================
+   HALAMAN STATISTIK
+   ===================================================================== */
+function hStatistik(){
+  const nama = { kana:"Kana", tata:"Tata bahasa", kanji:"Kanji" };
+  let benar = 0, total = 0, kartu = 0, semuaKartu = 0;
+  Object.values(progres.kuis).forEach(s => { benar += s.benar; total += s.total; });
+  LEVEL.forEach(l => DATA[l].kosakata.forEach(v => { semuaKartu++; if (kartuKuasai(idKosakata(l, v))) kartu++; }));
+  const persen = (b, t) => t ? Math.round(b / t * 100) + "%" : "–";
+
+  $("#isi").innerHTML = `
+    <h1>🎯 Statistik</h1>
+    <div class="grid">
+      <div class="kartu"><div class="angka">${kartu}</div>Kartu dikuasai<div class="redup">dari ${semuaKartu} kartu</div></div>
+      <div class="kartu"><div class="angka">${persen(benar, total)}</div>Akurasi kuis<div class="redup">${benar} benar dari ${total} soal</div></div>
+      <div class="kartu"><div class="angka">${streakSekarang()}</div>Streak (hari)<div class="redup">Terbaik: ${progres.terbaik} hari</div></div>
+    </div>
+    <h2>Akurasi per jenis kuis</h2>
+    <div class="kartu gulung"><table><tr><th>Jenis</th><th>Benar</th><th>Total</th><th>Akurasi</th></tr>
+      ${Object.keys(nama).map(k => { const s = progres.kuis[k] || { benar:0, total:0 };
+        return `<tr><td>${nama[k]}</td><td>${s.benar}</td><td>${s.total}</td><td>${persen(s.benar, s.total)}</td></tr>`; }).join("")}
+    </table></div>
+    <h2>Progres per level</h2>
+    <div class="kartu gulung"><table><tr><th>Level</th><th>Kartu dikuasai</th><th>Progres total</th></tr>
+      ${LEVEL.map(l => `<tr><td>${l}</td>
+        <td>${DATA[l].kosakata.filter(v => kartuKuasai(idKosakata(l, v))).length} / ${DATA[l].kosakata.length}</td>
+        <td>${persenLevel(l)}%</td></tr>`).join("")}
+    </table></div>
+    <p class="redup" style="margin-top:10px">Kartu dikuasai setelah "Tahu" 3 kali berturut-turut. Soal kanji dan tata bahasa dikuasai setelah benar 2 kali berturut-turut.</p>
+    <div class="baris"><button type="button" class="tombol bahaya" id="reset">Reset progres</button></div>`;
+  $("#reset").onclick = () => $("#dialogReset").showModal();
+}
+
+/* ===== Tombol reset dengan konfirmasi ===== */
+$("#batalReset").onclick = () => $("#dialogReset").close();
+$("#yaReset").onclick = () => {
+  progres = progresKosong();
+  simpan();
+  $("#dialogReset").close();
+  buka("statistik");
+};
+
+/* ===== Mode terang / gelap (tidak ikut terhapus saat reset) ===== */
+function aturTema(tema){
+  document.documentElement.dataset.tema = tema;
+  $("#tombolTema").textContent = tema === "gelap" ? "☀️ Terang" : "🌙 Gelap";
+}
+let temaAwal = window.matchMedia("(prefers-color-scheme: dark)").matches ? "gelap" : "terang";
+try { temaAwal = localStorage.getItem(KUNCI + ".tema") || temaAwal; } catch (e) {}
+aturTema(temaAwal);
+$("#tombolTema").onclick = () => {
+  const baru = document.documentElement.dataset.tema === "gelap" ? "terang" : "gelap";
+  aturTema(baru);
+  try { localStorage.setItem(KUNCI + ".tema", baru); } catch (e) {}
+};
+
+/* ===== Pintasan keyboard ===== */
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === "SELECT" || $("#dialogReset").open) return;
+  if (pintasan) pintasan(e);
+});
+
+/* =====================================================================
+   SUARA PENGUCAPAN (memakai suara bahasa Jepang bawaan perangkat)
+   ===================================================================== */
+const polos = t => t.replace(/\{([^|{}]+)\|[^{}]*\}/g, "$1");
+const tombolSuara = teks => `<button type="button" class="suara" data-ucap="${teks}" aria-label="Dengarkan">🔊</button>`;
+function ucapkan(teks){
+  if (!("speechSynthesis" in window)) return alert("Perangkat ini tidak mendukung suara pengucapan.");
+  const u = new SpeechSynthesisUtterance(teks);
+  u.lang = "ja-JP"; u.rate = 0.85;
+  const suara = speechSynthesis.getVoices().find(v => v.lang.startsWith("ja"));
+  if (suara) u.voice = suara;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+// Tangkap klik lebih dulu agar kartu tidak ikut terbalik
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ucap]");
+  if (b){ e.stopPropagation(); ucapkan(b.dataset.ucap); }
+}, true);
+
+/* =====================================================================
+   GAMBAR DAN HIASAN TEMA (SVG buatan sendiri)
+   ===================================================================== */
+let gaya = "sakura";
+const bunga = (x, y, r, warna) => `<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a =>
+  `<ellipse cx="0" cy="${-r}" rx="${r*.62}" ry="${r}" fill="${warna}" transform="rotate(${a})"/>`).join("")}<circle r="${r*.4}" fill="#ffd43b"/></g>`;
+const lampion = (x, y, warna) => `<g class="ayun"><line x1="${x}" y1="0" x2="${x}" y2="${y}" stroke="#495057" stroke-width="2"/>
+  <rect x="${x-13}" y="${y}" width="26" height="7" rx="2" fill="#343a40"/><ellipse cx="${x}" cy="${y+33}" rx="27" ry="28" fill="${warna}"/>
+  <path d="M${x-25} ${y+23}h50M${x-27} ${y+35}h54M${x-23} ${y+47}h46" stroke="#fff" stroke-opacity=".5" fill="none"/>
+  <rect x="${x-13}" y="${y+59}" width="26" height="7" rx="2" fill="#343a40"/><text x="${x}" y="${y+41}" text-anchor="middle" font-size="22" fill="#fff">祭</text></g>`;
+const shiba = (x, y) => `<g transform="translate(${x} ${y})"><g class="loncat">
+  <path d="M-42 -20 L-36 -58 L-10 -38Z M42 -20 L36 -58 L10 -38Z" fill="#e8933a"/><circle r="44" fill="#f2a64e"/>
+  <ellipse cy="14" rx="30" ry="25" fill="#fff4e0"/><circle cx="-16" cy="-8" r="5" fill="#3b2a20"/><circle cx="16" cy="-8" r="5" fill="#3b2a20"/>
+  <ellipse cy="7" rx="7" ry="5" fill="#3b2a20"/><path d="M-11 19q11 11 22 0" stroke="#3b2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="-27" cy="10" r="6" fill="#ff8fab" opacity=".7"/><circle cx="27" cy="10" r="6" fill="#ff8fab" opacity=".7"/></g></g>`;
+const torii = (x, y) => `<g transform="translate(${x} ${y})" fill="#d9480f"><path d="M-46 -42q46 12 92 0v11q-46 10 -92 0z"/>
+  <rect x="-36" y="-20" width="72" height="7"/><rect x="-28" y="-32" width="8" height="70"/><rect x="20" y="-32" width="8" height="70"/></g>`;
+
+function spanduk(){
+  const isi = {
+    sakura: `<rect width="600" height="150" fill="#ffdeeb"/><path d="M0 24q120 10 210 52M95 40q20 34 55 45" stroke="#7a4a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      ${[[40,30],[105,38],[160,70],[210,78],[145,100],[80,22]].map(([x,y]) => bunga(x,y,11,"#f783ac")).join("")}${torii(480,92)}${bunga(300,35,9,"#faa2c1")}${bunga(380,110,13,"#f783ac")}
+      <text x="325" y="88" text-anchor="middle" font-size="38" font-weight="700" fill="#a61e4d">頑張って！</text>`,
+    matsuri: `<rect width="600" height="150" fill="#1b1a4e"/>${[[140,75,"#ffd43b"],[450,55,"#74c0fc"],[380,105,"#ff8787"]].map(([x,y,w]) =>
+      [0,30,60,90,120,150,180,210,240,270,300,330].map(a => `<line x1="${x}" y1="${y-12}" x2="${x}" y2="${y-34}" stroke="${w}" stroke-width="3" stroke-linecap="round" transform="rotate(${a} ${x} ${y})"/>`).join("")).join("")}
+      ${lampion(50,22,"#e03131")}${lampion(230,10,"#f08c00")}${lampion(550,22,"#e03131")}<text x="340" y="70" text-anchor="middle" font-size="36" font-weight="700" fill="#fff3bf">お祭り</text>`,
+    kawaii: `<rect width="600" height="150" fill="#c5f6fa"/><ellipse cx="300" cy="160" rx="360" ry="45" fill="#b2f2bb"/>${shiba(110,88)}
+      <rect x="185" y="30" width="270" height="62" rx="28" fill="#fff"/><path d="M190 70l-28 14 34 2z" fill="#fff"/>
+      <text x="320" y="71" text-anchor="middle" font-size="27" font-weight="700" fill="#5f3dc4">一緒に勉強しよう！</text>${bunga(520,45,12,"#ffa8c5")}${bunga(560,100,9,"#ffc078")}`,
+    ukiyo: `<rect width="600" height="150" fill="#f6e8c3"/><circle cx="470" cy="55" r="34" fill="#c0442c"/>
+      <path d="M130 150L275 32q15-10 30 0L450 150z" fill="#1c4e80"/><path d="M238 62L275 32q15-10 30 0L342 62l-17-7-14 14-19-14-20 15-13-13z" fill="#fffdf5"/>
+      ${[0,1,2].map(n => Array.from({length:14}, (_,i) => { const x = i*48 - n*16, y = 128 + n*14;
+        return `<path d="M${x} ${y+20}a24 24 0 0 1 48 0z" fill="${["#2b6ca3","#1c4e80","#143a61"][n]}" stroke="#f6e8c3" stroke-width="2"/>`; }).join("")).join("")}
+      <text x="70" y="55" text-anchor="middle" font-size="30" font-weight="700" fill="#143a61">富士山</text>`
+  };
+  return `<svg class="spanduk" viewBox="0 0 600 150" role="img" aria-label="Hiasan tema">${isi[gaya]}</svg>`;
+}
+
+function semangat(tepat){
+  const ikon = { sakura:"🌸", matsuri:"🎆", kawaii:"🐕", ukiyo:"🌊" }[gaya];
+  return tepat ? `${ikon} すごい！ Hebat!` : `${ikon} 頑張って！ Coba lagi, ya.`;
+}
+
+function aturGaya(nama){
+  gaya = ["sakura","matsuri","kawaii","ukiyo"].includes(nama) ? nama : "sakura";
+  document.documentElement.dataset.gaya = gaya;
+  $("#pilihGaya").value = gaya;
+  const ikon = { sakura:["🌸"], matsuri:["🏮","✨","🎐"], kawaii:["🐾","🍙","🍡"], ukiyo:["🍁","🌊"] }[gaya];
+  $("#hiasan").innerHTML = Array.from({length:12}, (_, i) =>
+    `<span style="left:${(i*8.3 + Math.random()*5).toFixed(1)}%;font-size:${14 + Math.random()*12|0}px;animation-duration:${11 + Math.random()*12|0}s;animation-delay:-${Math.random()*20|0}s">${ikon[i % ikon.length]}</span>`).join("");
+}
+try { gaya = localStorage.getItem(KUNCI + ".gaya") || gaya; } catch (e) {}
+aturGaya(gaya);
+$("#pilihGaya").onchange = e => {
+  aturGaya(e.target.value);
+  try { localStorage.setItem(KUNCI + ".gaya", gaya); } catch (err) {}
+  if (halaman === "beranda") buka("beranda");
+};
+
+/* =====================================================================
+   JADWAL UJIAN
+   Data awal tertanam di sini; tombol Refresh mengambil jadwal.json terbaru
+   yang diperbarui robot (GitHub Actions).
+   ===================================================================== */
+let jadwal = {
+ "dicek": null,
+ "sumber": {
+  "jlpt_id": {
+   "nama": "JLPT Indonesia",
+   "url": "https://jlptonline.or.id/",
+   "status": "awal"
+  },
+  "jlpt_jp": {
+   "nama": "JLPT Jepang",
+   "url": "https://info.jees-jlpt.jp/",
+   "status": "awal"
+  },
+  "jft": {
+   "nama": "JFT-Basic",
+   "url": "https://www.prometric-jp.com/en/ssw/test_list/archives/1",
+   "status": "awal"
+  },
+  "nat": {
+   "nama": "NAT-TEST",
+   "url": "https://nat-test.jp/testschedule_next_year.html",
+   "status": "awal"
+  }
+ },
+ "acara": [
+  {
+   "sumber": "jlpt_id",
+   "judul": "JLPT Juli 2027",
+   "ujian": "2027-07-04",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": null,
+   "kota": [],
+   "perkiraan": true,
+   "catatan": "Tanggal resmi belum diumumkan. Biasanya pendaftaran sekitar Maret–April; kuota cepat penuh."
+  },
+  {
+   "sumber": "jlpt_jp",
+   "judul": "JLPT Juli 2027 (ujian di Jepang)",
+   "ujian": "2027-07-04",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": null,
+   "kota": [],
+   "perkiraan": true,
+   "catatan": "Tanggal resmi belum diumumkan. Pendaftaran bisa ditutup lebih awal jika tempat penuh."
+  },
+  {
+   "sumber": "jlpt_id",
+   "judul": "JLPT Desember 2027",
+   "ujian": "2027-12-05",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": null,
+   "kota": [],
+   "perkiraan": true,
+   "catatan": "Tanggal resmi belum diumumkan. Biasanya pendaftaran sekitar Agustus–September; kuota cepat penuh."
+  },
+  {
+   "sumber": "jlpt_jp",
+   "judul": "JLPT Desember 2027 (ujian di Jepang)",
+   "ujian": "2027-12-05",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": null,
+   "kota": [],
+   "perkiraan": true,
+   "catatan": "Tanggal resmi belum diumumkan. Pendaftaran bisa ditutup lebih awal jika tempat penuh."
+  },
+  {
+   "sumber": "jft",
+   "judul": "JFT-Basic periode Des 2026 – Jan 2027",
+   "ujian": "2026-12-01",
+   "ujianSampai": "2027-01-15",
+   "daftarMulai": "2026-11-25",
+   "daftarTutup": "2027-01-12",
+   "kota": [],
+   "perkiraan": false,
+   "catatan": "Ujian komputer. Pilih tanggal dan lokasi di Prometric."
+  },
+  {
+   "sumber": "jft",
+   "judul": "JFT-Basic periode Feb – Mar 2027",
+   "ujian": "2027-02-01",
+   "ujianSampai": "2027-03-10",
+   "daftarMulai": "2027-01-26",
+   "daftarTutup": "2027-03-05",
+   "kota": [],
+   "perkiraan": false,
+   "catatan": "Ujian komputer. Pilih tanggal dan lokasi di Prometric."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 01/2027",
+   "ujian": "2027-01-24",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2026-12-25",
+   "kota": [
+    "Denpasar",
+    "Bandung"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 02/2027",
+   "ujian": "2027-02-21",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-01-22",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 03/2027",
+   "ujian": "2027-03-14",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-02-12",
+   "kota": [
+    "Denpasar"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 04/2027",
+   "ujian": "2027-04-11",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-03-12",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 05/2027",
+   "ujian": "2027-05-16",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-04-16",
+   "kota": [
+    "Denpasar",
+    "Bandung"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 06/2027",
+   "ujian": "2027-06-13",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-05-14",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 07/2027",
+   "ujian": "2027-07-25",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-06-25",
+   "kota": [
+    "Denpasar",
+    "Bandung"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 08/2027",
+   "ujian": "2027-08-22",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-07-23",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 09/2027",
+   "ujian": "2027-09-12",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-08-13",
+   "kota": [
+    "Denpasar",
+    "Bandung"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 10/2027",
+   "ujian": "2027-10-24",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-09-24",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 11/2027",
+   "ujian": "2027-11-14",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-10-15",
+   "kota": [
+    "Denpasar",
+    "Bandung"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 12/2027",
+   "ujian": "2027-12-12",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-11-12",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  }
+ ]
+};
+try {
+  const s = JSON.parse(localStorage.getItem(KUNCI + ".jadwal"));
+  if (s && s.dicek && (!jadwal.dicek || s.dicek > jadwal.dicek)) jadwal = s;
+} catch (e) {}
+let saringan = "semua", hanyaJakarta = true, pesanRefresh = "";
+
+const tglID = iso => new Date(iso + "T00:00:00").toLocaleDateString("id-ID", { day:"numeric", month:"long", year:"numeric" });
+const sisaHari = iso => Math.round((new Date(iso + "T00:00:00") - new Date(tanggal() + "T00:00:00")) / 864e5);
+const diKotaku = a => !a.kota.length || a.kota.includes("Jakarta");
+const belumLewat = a => sisaHari(a.ujianSampai || a.ujian) >= 0;
+
+function daftarAcara(){
+  return jadwal.acara.filter(belumLewat)
+    .filter(a => saringan === "semua" || a.sumber === saringan)
+    .filter(a => !hanyaJakarta || diKotaku(a))
+    .sort((a, b) => a.ujian.localeCompare(b.ujian));
+}
+
+/* Teks hitung mundur: batas daftar lebih penting daripada hari ujian */
+function hitung(a){
+  if (a.daftarTutup && sisaHari(a.daftarTutup) >= 0){
+    if (a.daftarMulai && sisaHari(a.daftarMulai) > 0) return { angka:sisaHari(a.daftarMulai), teks:"hari lagi daftar dibuka" };
+    return { angka:sisaHari(a.daftarTutup), teks:"hari lagi daftar tutup" };
+  }
+  const n = sisaHari(a.ujian);
+  return n >= 0 ? { angka:n, teks:"hari lagi ujian" } : { angka:"▶", teks:"periode ujian berjalan" };
+}
+
+function kartuAcara(a){
+  const sumber = jadwal.sumber[a.sumber], h = hitung(a);
+  return `<div class="kartu acara"><div>
+      <span class="label">${sumber.nama}</span>${a.perkiraan ? `<span class="label">⚠️ Perkiraan</span>` : ""}
+      <div><b>${a.judul}</b></div>
+      <div>📝 Ujian: ${tglID(a.ujian)}${a.ujianSampai ? " – " + tglID(a.ujianSampai) : ""}</div>
+      <div>✏️ Pendaftaran: ${a.daftarTutup ? (a.daftarMulai ? tglID(a.daftarMulai) + " – " : "sampai ") + tglID(a.daftarTutup) : "belum diumumkan"}</div>
+      ${a.kota.length ? `<div class="redup">📍 ${a.kota.join(", ")}</div>` : ""}
+      ${a.catatan ? `<div class="redup">${a.catatan}</div>` : ""}
+      <a href="${sumber.url}" target="_blank" rel="noopener">Buka situs resmi ↗</a>
+    </div><div class="sisa"><b>${h.angka}</b><span class="redup">${h.teks}</span></div></div>`;
+}
+
+/* Kotak hitung mundur di beranda: satu acara terdekat tiap jenis ujian */
+function kotakHitungMundur(){
+  const urut = jadwal.acara.filter(a => belumLewat(a) && diKotaku(a)).sort((a, b) => a.ujian.localeCompare(b.ujian));
+  const isi = Object.keys(jadwal.sumber).map(id => urut.find(a => a.sumber === id)).filter(Boolean);
+  return `<h2>⏳ Hitung mundur ujian (Jakarta)</h2><div class="grid">${isi.map(a => { const h = hitung(a);
+    return `<div class="kartu sisa"><span class="redup">${jadwal.sumber[a.sumber].nama}</span><b>${h.angka}</b><span class="redup">${h.teks}${a.perkiraan ? " (perkiraan)" : ""}</span></div>`; }).join("")}</div>`;
+}
+
+async function refreshJadwal(){
+  pesanRefresh = "Memuat jadwal terbaru…"; hJadwal();
+  try {
+    const res = await fetch("jadwal.json?t=" + Date.now(), { cache:"no-store" });
+    if (!res.ok) throw new Error(res.status);
+    const baru = await res.json();
+    if (!Array.isArray(baru.acara) || !baru.sumber) throw new Error("format");
+    jadwal = baru;
+    try { localStorage.setItem(KUNCI + ".jadwal", JSON.stringify(baru)); } catch (e) {}
+    pesanRefresh = "✅ Jadwal dimuat ulang.";
+  } catch (e) {
+    pesanRefresh = location.protocol === "file:"
+      ? "⚠️ Refresh hanya berfungsi pada versi online (GitHub Pages)."
+      : "⚠️ Gagal memuat. Periksa internet, lalu coba lagi.";
+  }
+  if (halaman === "jadwal") hJadwal();
+}
+
+function hJadwal(){
+  const nama = [["semua","Semua"], ...Object.entries(jadwal.sumber).map(([k, v]) => [k, v.nama])];
+  const acara = daftarAcara();
+  const waktu = iso => iso ? new Date(iso).toLocaleString("id-ID", { dateStyle:"medium", timeStyle:"short" }) : "belum pernah (data awal)";
+  const status = { ok:"✅ terbaca otomatis", gagal:"⚠️ gagal dibaca, memakai data lama", awal:"📌 data awal" };
+  $("#isi").innerHTML = `<h1>📅 Jadwal Ujian</h1>
+    <div class="baris"><button type="button" class="tombol utama" id="refresh">🔄 Refresh</button>
+      <label class="cek"><input type="checkbox" id="jkt" ${hanyaJakarta ? "checked" : ""}> Hanya Jakarta</label></div>
+    <p class="redup" aria-live="polite">${pesanRefresh} Terakhir dicek robot: ${waktu(jadwal.dicek)}.</p>
+    <div class="baris">${nama.map(([k, n]) => `<button type="button" class="pil ${k === saringan ? "aktif" : ""}" data-s="${k}">${n}</button>`).join("")}</div>
+    ${acara.length ? acara.map(kartuAcara).join("") : `<div class="kartu">Belum ada jadwal mendatang. Cek situs resmi di bawah.</div>`}
+    <h2>Sumber resmi</h2>
+    <div class="kartu sumber">${Object.values(jadwal.sumber).map(s => `<p><a href="${s.url}" target="_blank" rel="noopener">${s.nama} ↗</a><br><span class="redup">${status[s.status] || s.status}</span></p>`).join("")}</div>
+    <p class="redup">Selalu pastikan di situs resmi sebelum mendaftar atau membayar.</p>`;
+  $("#refresh").onclick = refreshJadwal;
+  $("#jkt").onchange = e => { hanyaJakarta = e.target.checked; hJadwal(); };
+  document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { saringan = b.dataset.s; hJadwal(); });
+}
+
+/* Tombol terang/gelap cukup berupa ikon agar muat di HP */
+const ikonTema = () => {
+  const gelap = document.documentElement.dataset.tema === "gelap";
+  $("#tombolTema").textContent = gelap ? "☀️" : "🌙";
+  $("#tombolTema").setAttribute("aria-label", gelap ? "Mode terang" : "Mode gelap");
+};
+ikonTema();
+$("#tombolTema").addEventListener("click", ikonTema);
+
+buka("beranda");
+</script>
+</body>
+</html>
