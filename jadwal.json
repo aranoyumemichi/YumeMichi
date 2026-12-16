@@ -1,25 +1,25 @@
 {
- "dicek": null,
+ "dicek": "2026-12-16T15:56:52+07:00",
  "sumber": {
   "jlpt_id": {
    "nama": "JLPT Indonesia",
    "url": "https://jlptonline.or.id/",
-   "status": "awal"
+   "status": "gagal"
   },
   "jlpt_jp": {
    "nama": "JLPT Jepang",
    "url": "https://info.jees-jlpt.jp/",
-   "status": "awal"
+   "status": "gagal"
   },
   "jft": {
    "nama": "JFT-Basic",
    "url": "https://www.prometric-jp.com/en/ssw/test_list/archives/1",
-   "status": "awal"
+   "status": "gagal"
   },
   "nat": {
    "nama": "NAT-TEST",
    "url": "https://nat-test.jp/testschedule_next_year.html",
-   "status": "awal"
+   "status": "ok"
   }
  },
  "acara": [
@@ -115,8 +115,7 @@
     "Padang",
     "Denpasar",
     "Surabaya",
-    "Makassar",
-    "Malang"
+    "Makassar"
    ],
    "perkiraan": false,
    "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
@@ -146,8 +145,7 @@
     "Padang",
     "Denpasar",
     "Surabaya",
-    "Makassar",
-    "Malang"
+    "Makassar"
    ],
    "perkiraan": false,
    "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
@@ -178,8 +176,7 @@
     "Padang",
     "Denpasar",
     "Surabaya",
-    "Makassar",
-    "Malang"
+    "Makassar"
    ],
    "perkiraan": false,
    "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
@@ -210,8 +207,7 @@
     "Padang",
     "Denpasar",
     "Surabaya",
-    "Makassar",
-    "Malang"
+    "Makassar"
    ],
    "perkiraan": false,
    "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
@@ -242,8 +238,7 @@
     "Padang",
     "Denpasar",
     "Surabaya",
-    "Makassar",
-    "Malang"
+    "Makassar"
    ],
    "perkiraan": false,
    "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
