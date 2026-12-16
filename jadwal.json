@@ -1,0 +1,284 @@
+{
+ "dicek": null,
+ "sumber": {
+  "jlpt_id": {
+   "nama": "JLPT Indonesia",
+   "url": "https://jlptonline.or.id/",
+   "status": "awal"
+  },
+  "jlpt_jp": {
+   "nama": "JLPT Jepang",
+   "url": "https://info.jees-jlpt.jp/",
+   "status": "awal"
+  },
+  "jft": {
+   "nama": "JFT-Basic",
+   "url": "https://www.prometric-jp.com/en/ssw/test_list/archives/1",
+   "status": "awal"
+  },
+  "nat": {
+   "nama": "NAT-TEST",
+   "url": "https://nat-test.jp/testschedule_next_year.html",
+   "status": "awal"
+  }
+ },
+ "acara": [
+  {
+   "sumber": "jlpt_id",
+   "judul": "JLPT Juli 2027",
+   "ujian": "2027-07-04",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": null,
+   "kota": [],
+   "perkiraan": true,
+   "catatan": "Tanggal resmi belum diumumkan. Biasanya pendaftaran sekitar Maret–April; kuota cepat penuh."
+  },
+  {
+   "sumber": "jlpt_jp",
+   "judul": "JLPT Juli 2027 (ujian di Jepang)",
+   "ujian": "2027-07-04",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": null,
+   "kota": [],
+   "perkiraan": true,
+   "catatan": "Tanggal resmi belum diumumkan. Pendaftaran bisa ditutup lebih awal jika tempat penuh."
+  },
+  {
+   "sumber": "jlpt_id",
+   "judul": "JLPT Desember 2027",
+   "ujian": "2027-12-05",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": null,
+   "kota": [],
+   "perkiraan": true,
+   "catatan": "Tanggal resmi belum diumumkan. Biasanya pendaftaran sekitar Agustus–September; kuota cepat penuh."
+  },
+  {
+   "sumber": "jlpt_jp",
+   "judul": "JLPT Desember 2027 (ujian di Jepang)",
+   "ujian": "2027-12-05",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": null,
+   "kota": [],
+   "perkiraan": true,
+   "catatan": "Tanggal resmi belum diumumkan. Pendaftaran bisa ditutup lebih awal jika tempat penuh."
+  },
+  {
+   "sumber": "jft",
+   "judul": "JFT-Basic periode Des 2026 – Jan 2027",
+   "ujian": "2026-12-01",
+   "ujianSampai": "2027-01-15",
+   "daftarMulai": "2026-11-25",
+   "daftarTutup": "2027-01-12",
+   "kota": [],
+   "perkiraan": false,
+   "catatan": "Ujian komputer. Pilih tanggal dan lokasi di Prometric."
+  },
+  {
+   "sumber": "jft",
+   "judul": "JFT-Basic periode Feb – Mar 2027",
+   "ujian": "2027-02-01",
+   "ujianSampai": "2027-03-10",
+   "daftarMulai": "2027-01-26",
+   "daftarTutup": "2027-03-05",
+   "kota": [],
+   "perkiraan": false,
+   "catatan": "Ujian komputer. Pilih tanggal dan lokasi di Prometric."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 01/2027",
+   "ujian": "2027-01-24",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2026-12-25",
+   "kota": [
+    "Denpasar",
+    "Bandung"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 02/2027",
+   "ujian": "2027-02-21",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-01-22",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 03/2027",
+   "ujian": "2027-03-14",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-02-12",
+   "kota": [
+    "Denpasar"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 04/2027",
+   "ujian": "2027-04-11",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-03-12",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 05/2027",
+   "ujian": "2027-05-16",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-04-16",
+   "kota": [
+    "Denpasar",
+    "Bandung"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 06/2027",
+   "ujian": "2027-06-13",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-05-14",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 07/2027",
+   "ujian": "2027-07-25",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-06-25",
+   "kota": [
+    "Denpasar",
+    "Bandung"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 08/2027",
+   "ujian": "2027-08-22",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-07-23",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 09/2027",
+   "ujian": "2027-09-12",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-08-13",
+   "kota": [
+    "Denpasar",
+    "Bandung"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 10/2027",
+   "ujian": "2027-10-24",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-09-24",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 11/2027",
+   "ujian": "2027-11-14",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-10-15",
+   "kota": [
+    "Denpasar",
+    "Bandung"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  },
+  {
+   "sumber": "nat",
+   "judul": "NAT-TEST 12/2027",
+   "ujian": "2027-12-12",
+   "ujianSampai": null,
+   "daftarMulai": null,
+   "daftarTutup": "2027-11-12",
+   "kota": [
+    "Jakarta",
+    "Padang",
+    "Denpasar",
+    "Surabaya",
+    "Makassar",
+    "Malang"
+   ],
+   "perkiraan": false,
+   "catatan": "Batas daftar bisa berbeda di tiap penyelenggara kota."
+  }
+ ]
+}
